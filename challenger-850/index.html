@@ -1,0 +1,250 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Holding Time Calculator</title><meta name="theme-color" content="#101923"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hold Time"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-180.png"><style>:root{font-family:system-ui,-apple-system,Arial;color-scheme:dark;background:#101923;color:#f0f5f9}*{box-sizing:border-box}body{margin:0;padding:18px;max-width:780px;margin-inline:auto}h1{font-size:clamp(18px,5.65vw,29px);margin:0;white-space:nowrap;letter-spacing:-0.3px}header{padding:18px 0 22px}small,.muted{color:#a9b8c6}.tag{font-size:12px;color:#a9b8c6;margin-top:8px}.panel{background:#1b2937;border:1px solid #324658;border-radius:15px;padding:17px;margin-bottom:15px}h2{font-size:17px;margin:0 0 16px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}label{font-size:13px;color:#c5d1dc;display:block}input{display:block;width:100%;background:#0e1822;color:#fff;border:1px solid #456076;border-radius:9px;padding:12px;font-size:18px;margin-top:6px;font-variant-numeric:tabular-nums}select{display:block;width:100%;background:#0e1822;color:#fff;border:1px solid #456076;border-radius:9px;padding:12px;font-size:16px;margin-top:6px}input:focus{outline:2px solid #64b6dc}.result{font-size:44px;font-weight:750;letter-spacing:1px;margin:5px 0}.green{color:#72e0b5}.red{color:#ffb2a6}.stat{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #354758;padding:10px 0}.stat:last-child{border:0}.minimum-highlight{color:#ffd75e;align-items:flex-start}.minimum-copy{min-width:0;flex:1;overflow-wrap:normal;word-break:normal;hyphens:none}.minimum-title{display:block;font-size:21px;line-height:1.3;font-weight:650}.minimum-detail{display:block;font-size:14px;line-height:1.5;font-weight:500;margin-top:4px}.minimum-highlight strong{color:#ffd75e;font-size:21px;white-space:nowrap;flex-shrink:0}.version-details{margin-top:9px;font-size:12px;color:#a9b8c6}.version-details summary{cursor:pointer;display:inline-block;list-style:none;user-select:none}.version-details summary::-webkit-details-marker{display:none}.version-details summary::before{content:"▸ ";color:#ffd75e}.version-details[open] summary::before{content:"▾ "}.version-details .version-info{margin-top:7px;line-height:1.6}.note{font-size:13px;line-height:1.6;color:#bccbd8}button{background:#3c91bc;color:white;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer}#status{font-size:14px;line-height:1.5} @media(max-width:440px){.fields{grid-template-columns:1fr}.result{font-size:37px}}.title-details{margin-top:0;color:inherit}.title-details summary{display:block}.title-details summary::before{content:none!important}.title-details summary h1{margin:0}.title-details .version-info{margin-top:16px;background:#101f33;border:2px solid #384b65;border-radius:24px;padding:28px 16px;text-align:center;color:#f0f5ff}.about-title{font-size:clamp(19px,5.3vw,29px);font-weight:750;line-height:1.25;margin:0 0 25px}.about-version{font-size:clamp(17px,4.5vw,23px);color:#aab9cf;margin-bottom:25px}.about-label{font-size:clamp(17px,4.5vw,23px);margin-bottom:22px}.about-author{font-size:clamp(24px,6vw,35px);font-weight:750;color:#69deae;margin-bottom:24px}.about-close{font-size:clamp(14px,3.7vw,18px);line-height:1.5;color:#aab9cf}.ai-block{grid-column:1/-1;background:#1b2937;border:1px solid #324658;border-radius:12px;padding:15px}.ai-heading{font-size:16px;font-weight:650;color:#f0f5f9;margin-bottom:14px}.ai-options{display:flex;flex-direction:column;gap:12px}.ai-choice{display:flex;align-items:center;gap:11px;font-size:15px;color:#e2eaf1;cursor:pointer}.ai-choice input{display:inline-block;width:18px;height:18px;margin:0;accent-color:#6ee0ac;flex-shrink:0}.ai-choice.selected span{color:#6ee0ac;font-weight:650}.ai-description{margin-top:15px;padding-top:12px;border-top:1px solid #324658;color:#afc0ce;font-size:13px;line-height:1.5}.ai-choice.locked{cursor:not-allowed;color:#8a98a5}.ai-choice.locked span{color:#8a98a5;font-weight:400}.ai-choice.locked input{opacity:.55;cursor:not-allowed}</style></head><body><header><details class="version-details title-details"><summary><h1>Holding Time Calculator</h1></summary><div class="version-info"><div class="about-title">Holding Time Calculator</div><div class="about-version">Offline v6.2 · 2026</div><div class="about-label">Разработчик</div><div class="about-author">Журавлёв Д.Ю.</div><div class="about-close">Для закрытия нажмите на заголовок ещё раз.</div></div></details><div class="tag">Offline · v6.2 · Challenger 850 / CL600-2B19</div></header><section class="panel" style="border-color:#bb8560"><p class="note">Расчет основан на ограниченных табличных данных, стандартных значениях ISA и режиме скорости LRC.</p></section><section class="panel"><h2>Параметры ожидания</h2><div class="fields"><label>Эшелон ожидания, FL160–FL360<input id="fl" type="number" min="160" max="360" placeholder="Например, 280"></label><label>Масса самолёта, кг (до 23 000)<input id="mass" type="number" min="0" max="23000" placeholder="Например, 22000"></label><label>Топливо на борту, кг<input id="fuel" type="number" min="0" placeholder="Введите остаток"></label><label>Фактический часовой расход, кг/ч<input id="flow" type="number" min="1" placeholder="Оба двигателя"></label><div class="ai-block"><div class="ai-heading">Противообледенительная система (A/I)</div><div class="ai-options">
+<label class="ai-choice selected"><input type="radio" name="antiIce" value="off" checked><span>A/I OFF</span></label>
+<label class="ai-choice"><input type="radio" name="antiIce" value="cowl"><span>COWL A/I ON</span></label>
+<label class="ai-choice"><input type="radio" name="antiIce" value="both"><span>COWL + WING A/I ON</span></label>
+</div><div id="aiDescription" class="ai-description">Противообледенительная система выключена.</div></div></div></section><section class="panel"><h2>Уход на запасной аэродром</h2><div class="fields"><label>Расстояние до запасного, NM<input id="dist" type="number" min="0" placeholder="Расстояние"></label><label>Ветер по маршруту, kt (встречный −, попутный +)<input id="wind" type="number" value="0" min="-100" max="100"></label></div><div class="fields"><label>Время полета на запасном на высоте 1500 ft, минут<input id="reserveMinutes" type="number" min="1" value="30"></label><label>Остаток топлива на ВПР<input id="landingFuel" type="number" min="0" step="1" value="404"></label></div></section><section class="panel"><button id="run" type="button" style="width:100%;font-size:19px;padding:17px;margin-bottom:7px">РАССЧИТАТЬ</button><p class="note" style="margin:4px 0 0">После изменения исходных данных нажмите «РАССЧИТАТЬ» повторно.</p></section><section class="panel"><h2>Результат</h2><div class="muted">Расчетное время ожидания до начала полета на запасной</div><div class="result" id="time">—:—</div><div id="status" class="muted"></div><div class="stat minimum-highlight"><span class="minimum-copy"><span class="minimum-title">Минимальный остаток</span><span class="minimum-detail">при котором необходимо следовать на запасной (включает остаток после посадки)</span></span><strong id="minimum">—</strong></div><div class="stat"><span>Крейсерский участок до TOD</span><strong id="cruiseDistance">—</strong></div><div class="stat"><span>Расход топлива до TOD</span><strong id="cruiseFuelOut">—</strong></div><div class="stat"><span>Топливо до запасного (расчет) включая расход до TOD</span><strong id="alternateOut">—</strong></div><div class="stat"><span>Расчётная масса на запасном</span><strong id="arrivalMass">—</strong></div><div class="stat"><span>Резерв (30 мин) на запасном для полета на 1500ft</span><strong id="reserveOut">—</strong></div><div class="stat"><span>Заданный остаток топлива на ВПР</span><strong id="landingBuffer">404 кг</strong></div><p class="note">* По умолчанию установлено 404 кг: 202 кг × 2 крыльевых бака. Источник: AFM CL600-2B16, раздел 02-05-7, где указано не менее 202 кг (450 lb) в каждом крыльевом баке для ухода на второй круг при оговорённых условиях. Это требование относится к уходу на второй круг, а не к обязательному остатку после посадки. Поэтому 404 кг здесь являются изменяемым планировочным запасом, выбранным пользователем сверх резерва на запасном. Общая масса 404 кг не гарантирует наличие 202 кг в каждом баке. Не является эксплуатационно утверждённой методикой.</p></section><section class="panel"><h2>Расчётные данные и алгоритм</h2><p class="note">Вычисления выполнены на основании таблиц CSP A-084 на крейсерских режимах, снижении и ожидании на 1500ft. Для крейсерского режима используется LRC и ISA. При выборе COWL A/I ON или COWL + WING A/I ON применяются соответствующие поправки CSP A-084 (Figure 04-09-60, 04-10-18 и 04-11-14) для участков ниже FL300. При FL300 и выше автоматически используется A/I OFF.</p><p class="note">Масса на запасном, резерв и оценка расхода топлива с эшелона уточняются путём последовательных повторных расчётов.</p><h2>Ограничения при использовании</h2><p class="note">Это вспомогательный планировочный инструмент. Использовать только под личную ответственность.</p><button id="reset" type="button">Очистить ввод</button></section><script>
+const DEFAULT_LANDING_BUFFER_KG=404; // Planning default, not an AFM landing minimum.
+const antiIce=()=>Number(el('fl').value)>=300?'off':document.querySelector('input[name="antiIce"]:checked').value;
+const antiIceDescription={
+ off:'Противообледенительная система выключена.',
+ cowl:'Включён обогрев только двигателей.',
+ both:'Включён обогрев двигателей и крыла.'
+};
+function updateAntiIce(){
+ const locked=Number(el('fl').value)>=300;
+ if(locked)document.querySelector('input[name="antiIce"][value="off"]').checked=true;
+ const mode=antiIce();
+ document.querySelectorAll('.ai-choice').forEach(label=>{
+  const radio=label.querySelector('input');
+  radio.disabled=locked;
+  label.classList.toggle('selected',radio.value===mode&&!locked);
+  label.classList.toggle('locked',locked);
+ });
+ el('aiDescription').textContent=locked?'Для FL300 и выше выбор A/I недоступен. Расчёт выполняется в режиме A/I OFF.':antiIceDescription[mode];
+}
+const ids=['fl','mass','fuel','flow','dist','reserveMinutes','landingFuel'];
+const el=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' кг';
+// CSP A-084, 04-11-32/33, Fig 04-11-8, ISA, VMD, 30° bank, A/I OFF.
+// 1500 ft, fuel flow lb/hr per ENGINE; gross weight in thousands of lb.
+const weights=[32,34,36,38,40,42,44,46,48,50,52,54];
+const ff=[761,793,826,860,893,926,961,997,1035,1072,1110,1150];
+function reserveFlow(mass,aiOn='off'){
+ const w=mass*2.20462262185/1000;
+ if(w<32||w>54)return null;
+ for(let i=0;i<weights.length-1;i++){
+  if(w>=weights[i]&&w<=weights[i+1]){
+   const v=ff[i]+(ff[i+1]-ff[i])*(w-weights[i])/(weights[i+1]-weights[i]);
+   return 2*v*0.45359237*(aiOn==='both'?1.10:aiOn==='cowl'?1.04:1);
+  }
+ }
+ return null;
+}
+// Approximate graphical reading of CSP A-084 Fig 03-13-1. NOT validated tabular performance.
+// Distance grid x=0..500 NM; left fuel-ordinate pixel positions digitized approximately.
+const altD=[0,50,100,150,200,250,300,350,400,450,500];
+const altY=[938,883,835,792,751,711,675,640,606,570,535];
+function interpolate(x,xs,ys){for(let i=0;i<xs.length-1;i++)if(x>=xs[i]&&x<=xs[i+1])return ys[i]+(ys[i+1]-ys[i])*(x-xs[i])/(xs[i+1]-xs[i]);return null;}
+
+// Verified transcription of CSP A-084, 04-09-163 and 04-10-4 (ISA).
+// Each row: FL, columns at gross weight 32/34/36/38/40/42 thousand lb.
+// Cruise cell: [fuel flow lb/hr/engine, KTAS].
+// Descent cell: [minutes, air distance NM, fuel lb].
+const tableW=[32,34,36,38,40,42,44,46,48,50,52,54];
+const cruise={
+410:[[739,390],[791,400],[840,408],[895,417],[955,429],null],
+390:[[716,372],[769,384],[819,394],[869,402],[918,409],[977,419]],
+370:[[698,356],[747,365],[795,377],[846,387],[897,396],[943,403],[991,408],[1047,416],[1113,425],[1176,439]],
+350:[[700,349],[734,354],[776,361],[819,369],[873,380],[925,389],[976,398],[1024,405],[1069,409],[1120,415],[1188,426],[1246,435]],
+330:[[705,341],[743,348],[776,353],[815,359],[857,366],[902,373],[959,384],[1007,392],[1057,399],[1103,405],[1154,411],[1201,416]],
+310:[[707,330],[744,338],[782,345],[822,353],[855,357],[897,363],[938,370],[980,375],[1037,386],[1089,394],[1138,400],[1187,406]],
+290:[[713,322],[747,328],[784,335],[822,342],[863,352],[902,356],[936,360],[976,366],[1021,372],[1064,378],[1115,386],[1170,394]],
+280:[[717,317],[751,324],[785,330],[822,337],[862,344],[904,352],[944,358],[980,362],[1020,368],[1060,373],[1102,378],[1156,386]],
+270:[[721,313],[753,319],[787,326],[821,332],[861,338],[904,346],[948,354],[988,360],[1023,364],[1060,368],[1101,374],[1143,379]],
+260:[[725,309],[758,315],[790,321],[827,327],[863,334],[902,340],[947,348],[989,355],[1027,361],[1065,365],[1105,370],[1145,375]],
+250:[[728,304],[761,311],[794,317],[830,323],[866,329],[904,336],[946,343],[988,350],[1029,356],[1068,361],[1107,366],[1146,371]],
+240:[[733,300],[766,306],[799,312],[835,319],[872,325],[908,331],[947,338],[990,345],[1030,351],[1071,357],[1112,363],[1151,367]],
+230:[[736,295],[771,302],[806,309],[840,314],[876,321],[914,327],[952,333],[991,339],[1032,346],[1072,352],[1114,358],[1156,364]],
+220:[[739,290],[776,298],[810,304],[846,311],[881,316],[917,322],[956,329],[996,335],[1034,341],[1073,347],[1114,352],[1156,358]],
+210:[[740,285],[779,293],[815,300],[851,307],[886,313],[923,318],[959,324],[999,331],[1038,337],[1075,342],[1115,348],[1157,354]],
+200:[[740,279],[781,288],[820,296],[856,302],[891,309],[927,314],[963,321],[1001,326],[1042,332],[1080,338],[1120,344],[1158,349]],
+190:[[746,275],[783,283],[821,290],[858,297],[896,304],[933,310],[969,316],[1007,322],[1047,328],[1085,333],[1125,339],[1163,344]],
+180:[[751,272],[787,278],[822,285],[862,292],[899,299],[940,306],[978,312],[1014,318],[1053,324],[1090,329],[1130,335],[1167,340]],
+170:[[757,268],[791,274],[825,280],[861,286],[903,294],[944,301],[983,308],[1022,314],[1059,319],[1098,325],[1135,330],[1173,335]],
+160:[[765,265],[796,270],[828,275],[863,281],[903,288],[948,297],[989,304],[1029,310],[1065,315],[1104,321],[1139,326],[1176,331]]
+};
+const descent={
+410:[[19.0,108.3,249],[19.4,110.2,250],[20.1,113.9,257],[20.7,117.4,266],[21.3,120.5,273],[21.9,123.3,280]],
+390:[[17.4,97.6,222],[18.1,101.7,231],[18.9,105.6,240],[19.5,109.2,249],[20.1,112.4,256],[20.7,115.4,263]],
+370:[[16.2,89.8,205],[17.0,94.0,215],[17.7,97.9,224],[18.4,101.4,232],[19.0,104.7,240],[19.5,107.6,247],[20.0,110.3,253],[20.5,112.8,259],[20.9,114.9,264],[21.2,116.8,269],[21.6,118.5,273],[21.8,119.9,276]],
+350:[[15.2,83.3,192],[16.0,87.3,201],[16.7,91.0,210],[17.3,94.5,218],[17.9,97.6,225],[18.5,100.6,232],[19.0,103.3,238],[19.4,105.7,244],[19.8,107.9,249],[20.2,109.9,254],[20.5,111.6,258],[20.8,113.1,262]],
+330:[[14.4,77.8,181],[15.2,81.7,190],[15.8,85.2,198],[16.4,88.5,206],[17.0,91.6,213],[17.5,94.4,219],[18.0,97.0,226],[18.5,99.4,231],[18.9,101.6,236],[19.3,103.5,241],[19.6,105.3,245],[19.9,106.8,249]],
+310:[[13.6,72.1,169],[14.3,75.7,178],[14.9,79.1,186],[15.5,82.2,193],[16.0,85.0,200],[16.5,87.7,206],[17.0,90.2,212],[17.5,92.5,217],[17.9,94.5,222],[18.2,96.4,227],[18.5,98.1,231],[18.8,99.6,235]],
+290:[[12.7,66.2,158],[13.3,69.5,166],[13.9,72.7,173],[14.5,75.6,180],[15.0,78.2,187],[15.5,80.7,193],[15.9,83.1,198],[16.3,85.2,203],[16.7,87.1,208],[17.1,88.9,212],[17.4,90.5,216],[17.7,91.9,220]],
+270:[[11.8,60.7,147],[12.4,63.8,155],[13.0,66.7,162],[13.5,69.3,168],[14.0,71.8,175],[14.4,74.2,180],[14.9,76.3,186],[15.3,78.3,190],[15.6,80.1,195],[15.9,81.8,199],[16.2,83.3,203],[16.5,84.6,206]],
+250:[[10.9,55.3,137],[11.5,58.2,144],[12.0,60.9,151],[12.5,63.3,157],[13.0,65.6,164],[13.4,67.8,168],[13.8,69.8,173],[14.2,71.6,178],[14.5,73.3,182],[14.8,74.9,186],[15.1,76.3,189],[15.3,77.5,192]],
+200:[[8.7,42.5,111],[9.2,44.7,117],[9.6,46.8,122],[10.0,48.7,127],[10.4,50.5,132],[10.7,52.2,136],[11.1,53.8,141],[11.4,55.3,144],[11.6,56.6,148],[11.9,57.9,151],[12.1,59.0,154],[12.3,60.0,157]],
+150:[[6.4,30.2,82],[6.8,31.8,86],[7.1,33.3,91],[7.4,34.7,94],[7.7,36.0,98],[7.9,37.2,101],[8.2,38.3,104],[8.4,39.4,107],[8.6,40.4,110],[8.8,41.3,113],[9.0,42.2,115],[9.2,42.9,117]]
+};
+function interpolateRow(row,w){
+ if(!row||w<32||w>54)return null;
+ for(let j=0;j<tableW.length-1;j++)if(w>=tableW[j]&&w<=tableW[j+1]){
+  if(!row[j]||!row[j+1])return null;
+  const q=(w-tableW[j])/(tableW[j+1]-tableW[j]);
+  return row[j].map((v,k)=>v+(row[j+1][k]-v)*q);
+ }
+ return row[tableW.length-1]||null;
+}
+function tableValue(table,fl,mass){
+ const w=mass*2.20462262185/1000;
+ const levels=Object.keys(table).map(Number).sort((a,b)=>a-b);
+ if(fl<160||fl>360||w<32||w>54)return null;
+ if(table[fl])return interpolateRow(table[fl],w);
+ for(let j=0;j<levels.length-1;j++)if(fl>=levels[j]&&fl<=levels[j+1]){
+  const a=interpolateRow(table[levels[j]],w),b=interpolateRow(table[levels[j+1]],w);
+  if(!a||!b)return null;
+  const q=(fl-levels[j])/(levels[j+1]-levels[j]);
+  return a.map((v,k)=>v+(b[k]-v)*q);
+ }
+ return interpolateRow(table[levels[levels.length-1]],w);
+}
+function automaticLevel(distance,wind,fl,mass,aiOn='off'){
+ const c=tableValue(cruise,fl,mass),d=tableValue(descent,fl,mass);
+ if(!c||!d)return null;
+ // CSP A-084 Fig 04-10-18: below/at FL330, time and air distance +30%, fuel flow +110%.
+ // For departures above FL330, split the descent at FL330 using cumulative table values.
+ let descentTime=d[0], descentAir=d[1], descentLb=d[2];
+ if(aiOn!=='off'){
+  const above=fl>330;
+  const top=above?tableValue(descent,330,mass):d;
+  if(!top)return null;
+  descentTime=d[0]-top[0]+top[0]*1.30;
+  descentAir=d[1]-top[1]+top[1]*1.30;
+  descentLb=d[2]-top[2]+top[2]*1.30*2.10;
+ }
+ const descentGround=descentAir+wind*descentTime/60;
+ const cruiseGround=distance-descentGround;
+ const gs=c[1]+wind;
+ if(gs<=0||cruiseGround<0)return null;
+ const cruiseFuel=cruiseGround/gs*c[0]*2*0.45359237*(fl<=330?(aiOn==='both'?1.10:aiOn==='cowl'?1.04:1):1);
+ const descentFuel=descentLb*0.45359237;
+ const approachFuel=110; // кг, фиксированный расход на заход
+ return {fuel:cruiseFuel+descentFuel+approachFuel,cruiseGround,cruiseFuel,
+ descentFuel,approachFuel,descentGround,descentTime,cruiseTAS:c[1]};
+}
+
+function diagnostic(a,wind,minutes=0,aiOn='off'){
+ const reasons=[];
+ 
+ const holdFuel=a.flow*minutes/60, startMass=a.mass-holdFuel;
+ const kg=w=>Math.round(w).toLocaleString('ru-RU')+' кг';
+ const massRange=(table,fl)=>{
+  const levels=Object.keys(table).map(Number).sort((x,y)=>x-y);
+  const lower=levels.filter(x=>x<=fl).at(-1),upper=levels.find(x=>x>=fl);
+  if(lower===undefined||upper===undefined)return 'Нет опорных эшелонов для FL'+fl;
+  const good=[];
+  for(let j=0;j<tableW.length;j++){
+   if(table[lower]?.[j]&&table[upper]?.[j])good.push(tableW[j]);
+  }
+  return good.length?'Доступная масса для FL'+fl+': '+kg(Math.ceil(Math.min(...good)*1000/2.20462262185))+'–'+kg(Math.floor(Math.max(...good)*1000/2.20462262185)):'Для FL'+fl+' нет общего диапазона масс в соседних таблицах';
+ };
+ if(a.fl<160||a.fl>360)reasons.push('Эшелон FL'+a.fl+' вне FL160–FL360.');
+ if(Math.abs(wind)>100)reasons.push('Ветер '+wind+' kt вне ±100 kt.');
+ {
+  const w=startMass*2.20462262185/1000;
+  const c=tableValue(cruise,a.fl,startMass),d=tableValue(descent,a.fl,startMass);
+  if(!c)reasons.push('Крейсерская таблица: масса в начале ухода '+kg(startMass)+' ('+w.toFixed(1)+' тыс. lb) не поддерживается на FL'+a.fl+'. '+massRange(cruise,a.fl)+'. Масса до 23 000 кг разрешена для ввода, но для этого сочетания автоматический расчёт недоступен.');
+  if(!d)reasons.push('Таблица снижения: масса '+kg(startMass)+' не поддерживается на FL'+a.fl+'. '+massRange(descent,a.fl)+'. Экстраполяция запрещена.');
+  if(c&&d){
+   const descentTime=aiOn!=='off'?(d[0]+0.30*(a.fl>330?tableValue(descent,330,startMass)[0]:d[0])):d[0];
+   const descentAir=aiOn!=='off'?(d[1]+0.30*(a.fl>330?tableValue(descent,330,startMass)[1]:d[1])):d[1];
+   const descentGround=descentAir+wind*descentTime/60;
+   if(a.dist<descentGround)reasons.push('Расстояние '+a.dist+' NM меньше расчётного участка снижения '+descentGround.toFixed(1)+' NM на FL'+a.fl+'. В этой модели нет отдельного профиля немедленного снижения.');
+   if(c[1]+wind<=0)reasons.push('Путевая скорость на крейсерском участке '+(c[1]+wind).toFixed(1)+' kt неположительна.');
+  }
+ }
+ const rf=reserveFlow(startMass,aiOn);
+ if(rf===null)reasons.push('Таблица 30-минутного резерва: текущая масса '+kg(startMass)+' вне 14 515–24 494 кг (32–54 тыс. lb).');
+ if(reasons.length===0){const alt=automaticLevel(a.dist,wind,a.fl,startMass,aiOn)?.fuel;if(alt!=null){const arrival=startMass-alt-0;const min=32*1000/2.20462262185,max=54*1000/2.20462262185;if(arrival<min||arrival>max)reasons.push('Расчётная масса на запасном '+kg(arrival)+' (после расхода '+kg(alt)+' на перелёт) вне 14 515–24 494 кг таблицы резерва.');}if(!reasons.length)reasons.push('При итерационном уточнении массы и расхода один из промежуточных шагов выходит за пределы таблиц. Проверьте параметры по подтверждённому OFP.');}
+ return reasons.join(' ');
+}
+function clear(msg){el('time').textContent='—:—';el('time').className='result';el('status').textContent=msg;el('status').className=msg.startsWith('Превышение допустимой массы для выбранного эшелона.')?'red':'muted';['minimum','reserveOut','alternateOut','arrivalMass','cruiseDistance','cruiseFuelOut'].forEach(id=>el(id).textContent='—')}
+function calculate(){
+ if(ids.some(id=>el(id).value.trim()===''))return clear('Введите все исходные данные.');
+ const a=Object.fromEntries(ids.map(id=>[id,+el(id).value]));
+ const wind=+el('wind').value;
+ const aiOn=antiIce();
+ if(Object.values(a).some(x=>!Number.isFinite(x)||x<0)||!Number.isFinite(wind)||a.mass<=0||a.mass>23000||a.flow<=0||a.dist<=0||a.fuel>a.mass||a.reserveMinutes<=0||a.landingFuel<0||a.fl<160||a.fl>360||Math.abs(wind)>100){const problems=[];if(a.fl<160||a.fl>360)problems.push('Эшелон FL'+a.fl+' вне FL160–FL360');if(Math.abs(wind)>100)problems.push('Ветер '+wind+' kt вне ±100 kt');if(a.dist<=0)problems.push('Расстояние должно быть больше 0 NM');if(a.mass<=0||a.mass>23000)problems.push('Масса '+a.mass+' кг вне выбранного диапазона 0–23 000 кг');if(a.flow<=0)problems.push('Расход в ожидании должен быть больше 0 кг/ч');if(a.fuel>a.mass)problems.push('Топливо '+a.fuel+' кг превышает введённую массу '+a.mass+' кг');if(a.reserveMinutes<=0)problems.push('Время резерва должно быть больше 0 мин');if(a.landingFuel<0)problems.push('Остаток топлива после посадки не может быть отрицательным');return clear('Ошибки ввода: '+(problems.join('; ')||'проверьте числовые значения')+'.');}
+ 
+ // Check the entered aircraft mass against the cruise and descent tables BEFORE
+ // burning holding fuel. Do not silently allow a high FL by waiting until the
+ // mass falls inside the published table range.
+ if(!tableValue(cruise,a.fl,a.mass)||!tableValue(descent,a.fl,a.mass)){
+  return clear('Превышение допустимой массы для выбранного эшелона. Выберите меньший эшелон. (Ограничение применимости расчётных таблиц CSP A-084).');
+ }
+ // Iterate alternate fuel against estimated landing mass; this is a numerical
+ // consistency improvement, NOT validation of the underlying graphical model.
+ function scenario(minutes){
+  const holdFuel=a.flow*minutes/60;
+  let alt=(automaticLevel(a.dist,wind,a.fl,a.mass-holdFuel,aiOn)?.fuel??null);
+  if(alt===null)return null;
+  let arrival=0,res=0,flow=0;
+  for(let k=0;k<40;k++){
+   arrival=a.mass-holdFuel-alt-0;
+   if(arrival<=0)return null;
+   flow=reserveFlow(arrival,aiOn);
+   if(flow===null)return null;
+   res=flow*a.reserveMinutes/60;
+   const next=(automaticLevel(a.dist,wind,a.fl,Math.max(1,a.mass-holdFuel-alt*0.45),aiOn)?.fuel??null);
+   if(next===null)return null;
+   if(Math.abs(next-alt)<0.001){alt=next;break;}
+   alt=0.5*(alt+next);
+  }
+  arrival=a.mass-holdFuel-alt-0;
+  flow=reserveFlow(arrival,aiOn);
+  if(flow===null)return null;
+  res=flow*a.reserveMinutes/60;
+  return {alt,arrival,flow,res,minimum:alt+0+res+a.landingFuel,available:a.fuel-alt-0-res-a.landingFuel-holdFuel};
+ }
+ const initial=scenario(0);
+ if(!initial)return clear('Расчёт невозможен. '+diagnostic(a,wind,0,aiOn));
+ let minutes=0,sc=initial;
+ if(initial.available>=0){
+  let lo=0,hi=a.fuel/a.flow*60;
+  for(let i=0;i<50;i++){
+   const mid=(lo+hi)/2, v=scenario(mid);
+   if(v&&v.available>=0){lo=mid;sc=v;}else hi=mid;
+  }
+  minutes=Math.floor(lo+1e-9);
+  sc=scenario(minutes)||sc;
+  const next=scenario(minutes+1);
+  if(!next && sc.available>1){return clear('Предельное время не определено: при '+(minutes+1)+' мин ожидания модель выходит за допустимые пределы. '+diagnostic(a,wind,minutes+1,aiOn));}
+ }
+ const lev=automaticLevel(a.dist,wind,a.fl,Math.max(1,a.mass-minutes*a.flow/60-sc.alt*0.45),aiOn);el('cruiseDistance').textContent=lev?lev.cruiseGround.toFixed(1)+' NM':'—';el('cruiseFuelOut').textContent=lev?fmt(lev.cruiseFuel):'—';el('arrivalMass').textContent=fmt(sc.arrival);
+ el('alternateOut').textContent=fmt(sc.alt);
+ 
+ el('reserveOut').textContent=fmt(sc.res);
+ el('minimum').textContent=fmt(sc.minimum);
+ el('landingBuffer').textContent=fmt(a.landingFuel);
+ 
+ 
+ el('time').textContent=initial.available<0?'НЕТ':String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');
+ el('time').className='result '+(initial.available<0?'red':'green');
+ el('status').textContent=initial.available<0?'Недостаточно топлива даже для немедленного ухода по этой модели: дефицит '+fmt(-initial.available)+'.':'';
+}
+
+function invalidate(){el('landingBuffer').textContent=el('landingFuel').value.trim()!==''&&Number.isFinite(+el('landingFuel').value)&&+el('landingFuel').value>=0?fmt(+el('landingFuel').value):'—';clear('Исходные данные изменены. Нажмите «РАССЧИТАТЬ».');}
+
+[...ids,'wind'].forEach(id=>el(id).addEventListener('input',()=>{if(id==='fl')updateAntiIce();invalidate();}));
+document.querySelectorAll('input[name="antiIce"]').forEach(r=>r.addEventListener('change',()=>{updateAntiIce();invalidate();}));
+
+el('run').addEventListener('click',calculate);
+el('reset').addEventListener('click',()=>{
+ ids.forEach(id=>el(id).value='');
+ el('reserveMinutes').value='30';el('landingFuel').value=String(DEFAULT_LANDING_BUFFER_KG);el('landingBuffer').textContent='404 кг';el('wind').value='0';document.querySelector('input[name="antiIce"][value="off"]').checked=true;updateAntiIce();
+
+ clear('');
+});
+updateAntiIce();
+clear('');
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script></body></html>
