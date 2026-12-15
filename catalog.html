@@ -1,0 +1,82 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#09162c"><title>Holding Time Calculators</title><style>
+    :root{
+      --bg:#081326;
+      --bg2:#0c1d37;
+      --panel:#172a42;
+      --panel2:#1d3553;
+      --line:#456182;
+      --text:#edf3fb;
+      --muted:#b6c6dc;
+      --blue:#72aef3;
+      --blue2:#59c2ff;
+      --ok:#8bd6af;
+      --soon:#ffcd74;
+      --draft:#ff9a9a;
+      --shadow:0 14px 36px rgba(0,0,0,.28);
+      color-scheme: dark;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg) 0%, #0b1931 45%, var(--bg2) 100%);
+      color:var(--text);
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:22px 16px 38px}
+    .hero{
+      background:linear-gradient(180deg, rgba(26,44,67,.96), rgba(20,35,54,.98));
+      border:1px solid #2f4b70;
+      border-radius:30px;
+      padding:24px 20px;
+      box-shadow:var(--shadow);
+    }
+    .eyebrow{font-size:15px;color:var(--muted);margin:0 0 6px;letter-spacing:.2px}
+    h1{font-size:44px;line-height:1;margin:0 0 10px;font-weight:800;letter-spacing:-1px}
+    .sub{font-size:17px;line-height:1.5;color:var(--muted);max-width:760px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+    .card{
+      background:linear-gradient(180deg,var(--panel) 0%, var(--panel2) 100%);
+      border:1px solid var(--line);
+      border-radius:26px;
+      padding:18px;
+      box-shadow:var(--shadow);
+      min-width:0;
+    }
+    .section{
+      margin-top:24px;
+      display:grid;
+      gap:16px;
+    }
+    .section-title{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      margin:6px 2px 0;
+    }
+    .section-title h2{margin:0;font-size:28px;letter-spacing:-.4px}
+    .section-title .meta{font-size:14px;color:var(--muted)}
+    .calc-title{margin:2px 0 8px;font-size:24px;line-height:1.1;font-weight:800}
+    .aircraft{font-size:15px;color:#9ec7ff;margin:0 0 8px;font-weight:700;letter-spacing:.2px}
+    .desc{font-size:15px;line-height:1.5;color:var(--muted);min-height:66px}
+    .status{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:12px;border:1px solid transparent}
+    .status.live{background:rgba(89,194,255,.12);color:#bfe6ff;border-color:rgba(89,194,255,.36)}
+    .status.planned{background:rgba(255,205,116,.12);color:#ffe5a4;border-color:rgba(255,205,116,.32)}
+    .status.draft{background:rgba(255,154,154,.12);color:#ffc0c0;border-color:rgba(255,154,154,.28)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:16px;padding:12px 16px;font-weight:800;font-size:15px;min-height:46px}
+    .btn.primary{background:linear-gradient(180deg,#6baaf0,#5a9ded);color:#081425}
+    .btn.secondary{border:1px solid #5a7699;background:rgba(6,22,44,.46);color:#dbe8fa}
+    .btn.disabled{opacity:.55;pointer-events:none}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .chip{padding:6px 10px;border:1px solid #5b7697;border-radius:999px;font-size:12px;color:#d2def0}
+    details{margin-top:22px}
+    summary{cursor:pointer;color:#98ccff;font-weight:700}
+    .note{font-size:14px;line-height:1.55;color:var(--muted);margin-top:12px}
+    footer{margin-top:28px;color:var(--muted);font-size:13px;line-height:1.6;text-align:center}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+    @media (max-width:760px){
+      h1{font-size:36px}
+      .grid{grid-template-columns:1fr}
+      .section-title{display:block}
+      .section-title .meta{margin-top:4px}
+      .hero{padding:20px 16px}
+    }
+  </style><style>.grid{grid-template-columns:1fr}.desc{min-height:0}a{color:#98ccff}h1{overflow-wrap:anywhere}</style></head><body><main class="wrap"><a href="https://zhuravlevpilot-tech.github.io/aviation-calculators/">← Aviation Calculators</a><section class="hero"><h1>Holding Time Calculators</h1><div class="sub">Расчёт времени ожидания и топлива для ухода на запасной аэродром.</div></section><div class="grid"><article class="card"><h2 class="calc-title">Challenger 850</h2><div class="desc">Holding Time Calculator · v6.2</div><div class="actions"><a class="btn primary" href="./challenger-850/">Открыть калькулятор</a></div></article><article class="card"><h2 class="calc-title">HS-125-800XP</h2><div class="desc">Holding Time Calculator</div><div class="actions"><span class="status planned">Ещё не опубликован</span></div></article><article class="card"><h2 class="calc-title">Gulfstream G450</h2><div class="desc">Holding Time Calculator</div><div class="actions"><span class="status planned">Ещё не опубликован</span></div></article></div><footer>Разработчик: Журавлёв Д.Ю.<br>Вспомогательные инструменты. Не заменяют утверждённую документацию и эксплуатационные процедуры.</footer></main></body></html>
