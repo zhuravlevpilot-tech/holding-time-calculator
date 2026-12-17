@@ -51,6 +51,12 @@ button,#run{display:block;width:100%;background:#6aa8f0;color:#081525;border:0;b
 .fields>label{font-weight:450;letter-spacing:0;overflow-wrap:normal}
 .fields>label>input::placeholder{font-weight:400;color:#8396ae;opacity:.65}
 @media(max-width:440px){.fields>label{font-size:clamp(13px,3.75vw,17px)}}
+
+/* Input sizing aligned with Challenger 850 Fuel Calculator: labels more legible,
+   compact controls; typed-value font size intentionally unchanged. */
+.fields>label{font-size:clamp(16px,4.3vw,19px);line-height:1.3;gap:7px}
+.fields>label>input,.fields>label>select{height:48px;min-height:48px;padding-top:8px;padding-bottom:8px;border-radius:11px}
+@media(max-width:440px){.fields>label>input,.fields>label>select{height:48px;min-height:48px;padding-top:8px;padding-bottom:8px}}
 </style></head><body><header><details class="version-details title-details"><summary><h1>Holding Time Calculator</h1></summary><div class="version-info"><div class="about-title">Holding Time Calculator</div><div class="about-version">Offline v6.11 · 2026</div><div class="about-label">Разработчик</div><div class="about-author">Журавлёв Д.Ю.</div><div class="about-close">Для закрытия нажмите на заголовок ещё раз.</div></div></details><div class="tag">Offline · v6.11 · Challenger 850 / CL600-2B19</div></header><section class="panel"><h2>Параметры ожидания</h2><div class="fields"><label>Holding FL (160–360)<input id="fl" type="number" min="160" max="360" placeholder="280"></label><label>Aircraft Mass, kg (до 23 000)<input id="mass" type="number" min="0" max="23000" placeholder="22000"></label><label>Fuel On Board, kg<input id="fuel" type="number" min="0" placeholder="Fuel on board"></label><label>Actual FF, kg/h<input id="flow" type="number" min="1" placeholder="Both engines"></label><label>Descent Speed Schedule<select id="descentMode" style="width:100%;padding:12px;border-radius:10px;font:inherit"><option value="normal" selected>Normal — M0.74 / 290/250 KIAS</option><option value="long">Long Range — M0.70 / 250 KIAS</option><option value="high">High Speed — M0.77 / 320/250 KIAS</option></select></label><div class="ai-block"><div class="ai-heading">Противообледенительная система (A/I)</div><div class="ai-options">
 <label class="ai-choice selected"><input type="radio" name="antiIce" value="off" checked><span>A/I OFF</span></label>
 <label class="ai-choice"><input type="radio" name="antiIce" value="cowl"><span>COWL A/I ON</span></label>
