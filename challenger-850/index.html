@@ -27,6 +27,11 @@ button,#run{display:block;width:100%;background:#6aa8f0;color:#081525;border:0;b
 .minimum-title{font-size:clamp(18px,5vw,23px)}
 .minimum-detail{font-size:clamp(13px,3.6vw,16px)}
 .minimum-highlight strong{font-size:clamp(18px,5vw,23px)}
+/* Restore minimum fuel result typography and placement from early v6.x layout. */
+.minimum-highlight{gap:12px;padding:10px 0;align-items:flex-start}
+.minimum-highlight .minimum-title{font-size:21px;line-height:1.3;font-weight:650}
+.minimum-highlight .minimum-detail{font-size:14px;line-height:1.5;font-weight:500;margin-top:4px}
+.minimum-highlight strong#minimum{font-size:21px;line-height:1.3;white-space:nowrap;flex-shrink:0;text-align:right}
 .version-details .version-info{background:#101f33;border-radius:22px}
 @media(max-width:440px){.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.panel{padding:17px 14px}.fields>label>input{padding:12px 10px}.ai-block{grid-column:1/-1}.stat{gap:9px}}
 @media(max-width:340px){.fields{grid-template-columns:1fr}}
