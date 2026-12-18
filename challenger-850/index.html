@@ -96,7 +96,7 @@ button,#run{display:block;width:100%;background:#6aa8f0;color:#081525;border:0;b
 
 /* v6.22: offline vertical profile, identical disclosure control to detailed results */
 .profile-content{padding:10px 8px 14px;min-width:0}
-.profile-chart{width:100%;height:auto;display:block;background:#101927;border-radius:10px;margin:8px 0}
+.profile-chart{width:100%;height:auto;display:block;background:#101927;border-radius:16px;margin:0}
 .profile-caption{font-size:13px;line-height:1.45;color:#b9c8db;margin:7px 4px}
 .profile-segments{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
 .profile-segment{min-width:0;border:1px solid #496381;border-radius:10px;padding:8px;font-size:13px;line-height:1.45;color:#eaf0f9}
@@ -443,55 +443,69 @@ function clearVerticalProfile(){
  if(target)target.innerHTML='<p class="note">Введите параметры и нажмите «РАССЧИТАТЬ».</p>';
 }
 function renderVerticalProfile(a,wind,minutes,sc,insufficient){
- const target=document.getElementById('profileContent');
- if(!target)return;
+ const target=document.getElementById('profileContent');if(!target)return;
  try{
  const leg=sc.leg,alt=a.fl*100,dist=a.dist;
  const v=lrcSpeeds(a.fl,a.mass-a.flow*minutes/60,a.isa);
  if(!leg||!v||!(dist>0))return clearVerticalProfile();
- const n=x=>Number(x).toFixed(1);
- const tm=m=>{const s=Math.max(0,Math.round(m*60));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+ const n=x=>Number(x).toFixed(1).replace(/\.0$/,'');
+ const tm=m=>{const s=Math.max(0,Math.round(m*60));return Math.floor(s/60)+' мин '+String(s%60).padStart(2,'0')+' сек'};
  const altLabel=x=>Math.round(x).toLocaleString('ru-RU');
- const schedules={normal:['Normal','M0.74 / 290 / 250 KIAS'],long:['Long Range','M0.70 / 250 KIAS'],high:['High Speed','M0.77 / 320 / 250 KIAS']};
- const schedule=schedules[el('descentMode').value]||schedules.normal;
+ const schedule=({normal:['Normal descent','290 / 250 KIAS'],long:['Long Range descent','250 KIAS'],high:['High Speed descent','320 / 250 KIAS']})[el('descentMode').value]||['Normal descent','290 / 250 KIAS'];
  const cruiseMin=leg.cruiseGround/(leg.cruiseTAS+wind)*60;
- const x0=54,xEnd=340,top=95,base=231,y1500=base-(base-top)*1500/alt;
- const tod=x0+(xEnd-x0)*leg.cruiseGround/dist;
+ const x0=47,x1=343,top=100,base=244,y1500=base-(base-top)*1500/alt;
+ const tod=x0+(x1-x0)*Math.max(0,Math.min(1,leg.cruiseGround/dist));
  const extra=a.appTime-4;
- const tx=extra>0?214:178, hx=a.reserveMinutes>0?(extra>0?139:178):44;
+ const t=(x,y,str,color='#eaf0f9',size=11,anchor='start',bold=false)=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" text-anchor="'+anchor+'"'+(bold?' font-weight="700"':'')+'>'+str+'</text>';
+ const ln=(x,y,u,w,color='#8499af',width=1,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+w+'" stroke="'+color+'" stroke-width="'+width+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+ const dot=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="3.8" fill="#eaf0f9"/>';
+ const arrow=(x,u,y)=>u-x<9?ln(x,y,u,y):'<line x1="'+(x+2)+'" y1="'+y+'" x2="'+(u-2)+'" y2="'+y+'" stroke="#9aafc5" marker-start="url(#vpArrow)" marker-end="url(#vpArrow)"/>';
+ const svg='<svg class="profile-chart" viewBox="0 0 360 614" role="img" aria-label="Расчётный вертикальный профиль до 1500 ft и условная схема ожидания и захода" xmlns="http://www.w3.org/2000/svg">'+
+ '<defs><marker id="vpArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 L6 3 L0 6 Z" fill="#9aafc5"/></marker></defs>'+
+ t(180,23,'Challenger 850 · FL'+a.fl,'#edf3ff',14,'middle',true)+
+ t(180,47,'LRC','#72e0b5',12,'middle',true)+
+ t(180,63,'M '+v[0].toFixed(3)+' · '+Math.round(v[1])+' KIAS','#eaf0f9',12,'middle')+
+ t(180,78,Math.round(v[2])+' KTAS','#eaf0f9',11,'middle')+
+ t(11,45,'ft','#b9c8db',10)+
+ '<path d="M47 44 V244 H343" stroke="#8499af" fill="none"/>'+
+ ln(x0,top,x1,top,'#496381',.8,'4 4')+ln(x0,y1500,x1,y1500,'#496381',.8,'4 4')+
+ t(42,top+4,altLabel(alt),'#b9c8db',10,'end')+t(42,y1500+3,'1 500','#b9c8db',10,'end')+t(42,base+4,'0','#b9c8db',10,'end')+
+ '<path d="M47 '+top+' H'+tod+' L343 '+y1500+' V244 H47 Z" fill="#80b8ff" opacity=".055"/>'+
+ ln(x0,top,tod,top,'#72e0b5',3)+ln(tod,top,x1,y1500,'#ffd75e',3)+
+ dot(x0,top)+dot(tod,top)+dot(x1,y1500)+
+ t(Math.max(66,Math.min(330,tod)),top-10,'TOD','#ffd75e',11,'middle',true)+
+ t(Math.max(115,Math.min(240,(x0+tod)/2)),top+25,tm(cruiseMin),'#72e0b5',11,'middle')+
+ (()=>{
+ const yy=165,px=tod+(x1-tod)*(yy-top)/(y1500-top);
+ const bw=158,bx=px>220?Math.min(174,px-bw-12):Math.min(184,px+12),by=137;
+ return '<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="64" rx="6" fill="#1a2b3d" stroke="#665b37"/>'+
+ t(bx+9,by+16,schedule[0],'#ffd75e',11,'start',true)+
+ t(bx+9,by+33,schedule[1],'#ffd75e',11)+t(bx+9,by+49,tm(leg.descentTime),'#ffd75e',11)+
+ ln(px>220?bx+bw:bx,yy,px,yy,'#ffd75e',1);
+ })()+
+ ln(tod,top,tod,286,'#8499af',.8,'3 3')+ln(x1,y1500,x1,286,'#8499af',.8,'3 3')+
+ arrow(x0,tod,266)+arrow(tod,x1,266)+
+ (tod-x0>=68&&x1-tod>=68?
+ t((x0+tod)/2,259,n(leg.cruiseGround)+' NM','#eaf0f9',11,'middle')+t((tod+x1)/2,259,n(leg.descentGround)+' NM','#eaf0f9',11,'middle'):
+ t(x0,257,n(leg.cruiseGround)+' NM','#72e0b5',10)+t(x1,257,n(leg.descentGround)+' NM','#ffd75e',10,'end'))+
+ t(x0,284,'Начало ухода','#eaf0f9',9)+t(x1,284,'Выход на 1500 ft','#eaf0f9',9,'end')+
+ arrow(x0,x1,308)+t(195,302,n(dist)+' NM','#eaf0f9',12,'middle',true)+
+ ln(10,344,350,344,'#354758',1)+
+ t(180,382,'Этапы на запасном аэродроме','#edf3ff',13,'middle',true)+
+ '<path d="M36 402 V557 H343" fill="none" stroke="#8499af"/>'+
+ ln(36,444,343,444,'#496381',.8,'4 4')+
+ t(31,448,'1500','#b9c8db',10,'end')+t(31,561,'0 ft','#b9c8db',10,'end')+
+ (()=>{
+ const h=a.reserveMinutes>0,e=extra>0,hx=h?(e?190:232):36,tx=e?(h?250:185):hx;
+ return (h?ln(36,444,hx,444,'#72e0b5',3)+t((36+hx)/2,410,'ALTN HOLDING','#72e0b5',11,'middle',true)+t((36+hx)/2,425,'VMD · крен 30°','#72e0b5',11,'middle')+t((36+hx)/2,467,n(a.reserveMinutes)+' мин','#72e0b5',12,'middle'):'')+
+ (e?ln(hx,444,tx,444,'#80b8ff',3)+t((hx+tx)/2,434,'225 KIAS','#80b8ff',10,'middle')+t((hx+tx)/2,467,n(extra)+' мин','#80b8ff',10,'middle'):'')+
+ ln(tx,444,338,557,'#ffd75e',3)+t(314,478,'FINAL','#ffd75e',10,'middle')+t(314,493,'4 мин','#ffd75e',10,'middle');
+ })()+
+ '<rect x="320" y="555" width="24" height="4" fill="#eaf0f9"/>'+t(344,577,'ВПП','#eaf0f9',11,'end')+
+ t(180,598,'Горизонтальные расстояния здесь условные','#b9c8db',10,'middle')+'</svg>';
  const warn=insufficient?'<p class="profile-caption profile-warning">Недостаточно топлива: профиль условный, не подтверждает возможность ухода.</p>':'';
- const svg1='<svg class="profile-chart" viewBox="0 0 360 289" role="img" aria-label="Вертикальный профиль до 1500 ft, расстояние в NM">'+
- '<text x="180" y="20" font-size="13" font-weight="700" fill="#edf3ff" text-anchor="middle">Полёт до 1500 ft</text>'+
- '<text x="180" y="39" font-size="12" fill="#72e0b5" text-anchor="middle">LRC · M '+v[0].toFixed(3)+' · '+Math.round(v[1])+' KIAS</text>'+
- '<text x="180" y="55" font-size="11" fill="#eaf0f9" text-anchor="middle">'+Math.round(v[2])+' KTAS · '+Math.round(leg.cruiseTAS+wind)+' GS, kt</text>'+
- '<text x="54" y="75" font-size="10" fill="#b9c8db">Высота, ft</text>'+
- '<path d="M54 80 V231 H340" fill="none" stroke="#8499af"/>'+
- '<path d="M54 '+top+' H340 M54 '+y1500+' H340" fill="none" stroke="#496381" stroke-dasharray="3 3"/>'+
- '<g fill="#b9c8db" font-size="10" text-anchor="end"><text x="49" y="'+(top+3)+'">'+altLabel(alt)+'</text><text x="49" y="'+(y1500-3)+'">1500</text><text x="49" y="235">0</text></g>'+
- '<path d="M54 '+top+' H'+tod+' L340 '+y1500+' V231 H54 Z" fill="#80b8ff" opacity=".06"/>'+
- '<path d="M54 '+top+' H'+tod+'" stroke="#72e0b5" stroke-width="3" fill="none"/>'+
- '<path d="M'+tod+' '+top+' L340 '+y1500+'" stroke="#ffd75e" stroke-width="3" fill="none"/>'+
- '<path d="M'+tod+' '+top+' V231 M340 '+y1500+' V231" stroke="#8499af" stroke-dasharray="4 3" fill="none"/>'+
- '<g fill="#eaf0f9"><circle cx="54" cy="'+top+'" r="3"/><circle cx="'+tod+'" cy="'+top+'" r="4"/><circle cx="340" cy="'+y1500+'" r="4"/></g>'+
- '<text x="'+Math.max(70,Math.min(324,tod))+'" y="87" fill="#ffd75e" font-size="11" font-weight="700" text-anchor="middle">TOD</text>'+
- '<text x="54" y="248" fill="#eaf0f9" font-size="10">0</text><text x="340" y="248" text-anchor="end" fill="#eaf0f9" font-size="11">'+n(dist)+' NM</text>'+
- '<text x="197" y="267" text-anchor="middle" fill="#eaf0f9" font-size="11">TOD: '+n(leg.cruiseGround)+' NM от начала ухода</text>'+
- '<text x="197" y="282" text-anchor="middle" fill="#b9c8db" font-size="10">До 1500 ft после TOD: '+n(leg.descentGround)+' NM</text></svg>';
- const svg2='<svg class="profile-chart" viewBox="0 0 360 202" role="img" aria-label="Ожидание и заход на запасном, условная схема по времени">'+
- '<text x="180" y="20" font-size="13" font-weight="700" fill="#edf3ff" text-anchor="middle">Ожидание и заход на запасном</text>'+
- '<path d="M44 39 V163 H340" fill="none" stroke="#8499af"/>'+
- '<path d="M44 79 H340" stroke="#496381" stroke-dasharray="3 3"/>'+
- '<g fill="#b9c8db" font-size="10" text-anchor="end"><text x="39" y="82">1500</text><text x="39" y="166">0 ft</text></g>'+
- (a.reserveMinutes>0?'<path d="M44 79 H'+hx+'" stroke="#72e0b5" stroke-width="3"/><text x="'+(44+hx)/2+'" y="50" text-anchor="middle" fill="#72e0b5" font-size="11">VMD · 30°</text><text x="'+(44+hx)/2+'" y="66" text-anchor="middle" fill="#72e0b5" font-size="11">'+a.reserveMinutes+' мин</text>':'')+
- (extra>0?'<path d="M'+hx+' 79 H'+tx+'" stroke="#80b8ff" stroke-width="3"/><text x="'+(hx+tx)/2+'" y="95" text-anchor="middle" fill="#80b8ff" font-size="10">225 KIAS</text><text x="'+(hx+tx)/2+'" y="110" text-anchor="middle" fill="#80b8ff" font-size="10">'+extra+' мин</text>':'')+
- '<path d="M'+(extra>0?tx:hx)+' 79 L337 163" stroke="#ffd75e" stroke-width="3" fill="none"/>'+
- '<text x="281" y="111" text-anchor="middle" fill="#ffd75e" font-size="10">FINAL · 4 мин</text>'+
- '<text x="281" y="126" text-anchor="middle" fill="#ffd75e" font-size="10">VREF не задана</text>'+
- '<rect x="319" y="161" width="22" height="4" fill="#eaf0f9"/><text x="340" y="178" text-anchor="end" fill="#eaf0f9" font-size="10">ВПП</text>'+
- '<text x="180" y="195" text-anchor="middle" fill="#b9c8db" font-size="10">Схема по времени, не в масштабе</text></svg>';
- target.innerHTML=warn+svg1+'<div class="profile-segments"><div class="profile-segment"><b class="profile-green">До TOD</b>'+n(leg.cruiseGround)+' NM<br>'+tm(cruiseMin)+' мин:сек</div><div class="profile-segment"><b class="profile-yellow">'+schedule[0]+'</b>'+n(leg.descentGround)+' NM<br>'+tm(leg.descentTime)+' мин:сек<br>'+schedule[1]+'</div></div>'+svg2+
- '<p class="profile-caption">До начала ухода: '+minutes+' мин. До 1500 ft: '+tm(cruiseMin+leg.descentTime)+' мин:сек. До посадки без ALTN HOLDING: '+tm(cruiseMin+leg.descentTime+a.appTime)+' мин:сек.</p>'+
- '<p class="profile-caption">Высоты условно относительно аэродрома на уровне моря. Расстояние до TOD и снижение рассчитаны моделью; точка перехода скорости не определяется. Введённая дистанция заканчивается на 1500 ft. Расстояния ожидания и захода, VMD в узлах и VREF не вычисляются. A/I OFF на снижении, ожидании на запасном и заходе. Не схема для навигации.</p>';
+ target.innerHTML=warn+svg+
+ '<p class="profile-caption">Высоты условно относительно аэродрома на уровне моря. Введённая дистанция заканчивается на 1500 ft. Точка перехода скорости, VMD в узлах, VREF и расстояния ожидания и захода не вычисляются. A/I OFF на снижении, ожидании на запасном и заходе. Не схема для навигации.</p>';
  }catch(e){target.innerHTML='<p class="note">Не удалось отобразить профиль. Расчётные результаты не изменены.</p>';}
 }
 
