@@ -63,7 +63,7 @@ button,#run{display:block;width:100%;background:#6aa8f0;color:#081525;border:0;b
 .minimum-highlight{display:block}
 .minimum-highlight .minimum-copy{display:block;width:100%}
 .minimum-highlight strong#minimum{display:block;width:100%;font-size:clamp(38px,10vw,52px);font-weight:750;line-height:1.2;letter-spacing:0;text-align:left;white-space:nowrap;color:#ffd75e;margin:5px 0}
-</style></head><body><header><details class="version-details title-details"><summary><h1>Holding Time Calculator</h1></summary><div class="version-info"><div class="about-title">Holding Time Calculator</div><div class="about-version">Offline v6.12 · 2026</div><div class="about-label">Разработчик</div><div class="about-author">Журавлёв Д.Ю.</div><div class="about-close">Для закрытия нажмите на заголовок ещё раз.</div></div></details><div class="tag">Challenger 850 / CL600-2B19<div>Offline · v6.12 ·</div></div></header><section class="panel"><h2>Параметры ожидания</h2><div class="fields"><label>Holding FL (150–360)<input id="fl" type="number" min="150" max="360" placeholder="280"></label><label>Aircraft Mass, kg (до 23 000)<input id="mass" type="number" min="0" max="23000" placeholder="22000"></label><label>Fuel On Board, kg<input id="fuel" type="number" min="0" placeholder="Fuel on board"></label><label>Actual FF, kg/h<input id="flow" type="number" min="1" placeholder="Both engines"></label><label>Descent Speed Schedule<select id="descentMode" style="width:100%;padding:12px;border-radius:10px;font:inherit"><option value="normal" selected>Normal — M0.74 / 290/250 KIAS</option><option value="long">Long Range — M0.70 / 250 KIAS</option><option value="high">High Speed — M0.77 / 320/250 KIAS</option></select></label><div class="ai-block"><div class="ai-heading">Противообледенительная система (A/I)</div><div class="ai-options">
+</style></head><body><header><details class="version-details title-details"><summary><h1>Holding Time Calculator</h1></summary><div class="version-info"><div class="about-title">Holding Time Calculator</div><div class="about-version">Offline v6.12 · 2026</div><div class="about-label">Разработчик</div><div class="about-author">Журавлёв Д.Ю.</div><div class="about-close">Для закрытия нажмите на заголовок ещё раз.</div></div></details><div class="tag">Challenger 850 / CL600-2B19<div>Offline · v6.12 ·</div></div></header><section class="panel"><h2>Параметры ожидания</h2><div class="fields"><label>Holding FL (100–360)<input id="fl" type="number" min="100" max="360" placeholder="280"></label><label>Aircraft Mass, kg (до 23 000)<input id="mass" type="number" min="0" max="23000" placeholder="22000"></label><label>Fuel On Board, kg<input id="fuel" type="number" min="0" placeholder="Fuel on board"></label><label>Actual FF, kg/h<input id="flow" type="number" min="1" placeholder="Both engines"></label><label>Descent Speed Schedule<select id="descentMode" style="width:100%;padding:12px;border-radius:10px;font:inherit"><option value="normal" selected>Normal — M0.74 / 290/250 KIAS</option><option value="long">Long Range — M0.70 / 250 KIAS</option><option value="high">High Speed — M0.77 / 320/250 KIAS</option></select></label><div class="ai-block"><div class="ai-heading">Противообледенительная система (A/I)</div><div class="ai-options">
 <label class="ai-choice selected"><input type="radio" name="antiIce" value="off" checked><span>A/I OFF</span></label>
 <label class="ai-choice"><input type="radio" name="antiIce" value="cowl"><span>COWL A/I ON</span></label>
 <label class="ai-choice"><input type="radio" name="antiIce" value="both"><span>COWL + WING A/I ON</span></label>
@@ -111,6 +111,11 @@ function reserveFlow(mass,aiOn='off'){
 // Descent cell: [minutes, air distance NM, fuel lb].
 const tableW=[32,34,36,38,40,42,44,46,48,50,52,54];
 const cruise={
+100:[[827,249],[858,254],[889,259],[921,264],[951,268],[980,272],[1007,275],[1047,281],[1086,287],[1127,293],[1170,299],[1214,305]],
+110:[[816,252],[847,257],[878,262],[908,266],[942,271],[971,275],[1004,280],[1044,286],[1084,292],[1127,298],[1168,304],[1209,309]],
+120:[[806,254],[837,259],[866,264],[898,269],[930,273],[965,279],[1000,284],[1040,290],[1084,297],[1125,303],[1164,308],[1206,314]],
+130:[[795,257],[825,262],[856,267],[886,271],[919,276],[958,282],[998,289],[1040,295],[1081,302],[1121,308],[1161,313],[1199,319]],
+140:[[785,260],[814,264],[843,269],[874,274],[910,279],[953,287],[995,294],[1037,300],[1077,307],[1117,313],[1153,318],[1190,322]],
 410:[[739,390],[791,400],[840,408],[895,417],[955,429],null],
 390:[[716,372],[769,384],[819,394],[869,402],[918,409],[977,419]],
 370:[[698,356],[747,365],[795,377],[846,387],[897,396],[943,403],[991,408],[1047,416],[1113,425],[1176,439]],
@@ -134,6 +139,7 @@ const cruise={
 160:[[765,265],[796,270],[828,275],[863,281],[903,288],[948,297],[989,304],[1029,310],[1065,315],[1104,321],[1139,326],[1176,331]]
 };
 const descent={
+100:[[4.1,18.5,53],[4.3,19.5,56],[4.5,20.4,59],[4.7,21.3,61],[4.9,22.1,63],[5.1,22.9,66],[5.2,23.6,68],[5.4,24.3,70],[5.5,24.9,71],[5.6,25.5,73],[5.8,26,75],[5.9,26.5,76]],
 410:[[19.0,108.3,249],[19.4,110.2,250],[20.1,113.9,257],[20.7,117.4,266],[21.3,120.5,273],[21.9,123.3,280]],
 390:[[17.4,97.6,222],[18.1,101.7,231],[18.9,105.6,240],[19.5,109.2,249],[20.1,112.4,256],[20.7,115.4,263]],
 370:[[16.2,89.8,205],[17.0,94.0,215],[17.7,97.9,224],[18.4,101.4,232],[19.0,104.7,240],[19.5,107.6,247],[20.0,110.3,253],[20.5,112.8,259],[20.9,114.9,264],[21.2,116.8,269],[21.6,118.5,273],[21.8,119.9,276]],
@@ -162,7 +168,7 @@ function interpolateRow(row,w){
 function tableValue(table,fl,mass){
  const w=mass*2.20462262185/1000;
  const levels=Object.keys(table).map(Number).sort((a,b)=>a-b);
- if(fl<150||fl>360||w<32||w>54)return null;
+ if(fl<100||fl>360||w<32||w>54)return null;
  if(table[fl])return interpolateRow(table[fl],w);
  for(let j=0;j<levels.length-1;j++)if(fl>=levels[j]&&fl<=levels[j+1]){
   const a=interpolateRow(table[levels[j]],w),b=interpolateRow(table[levels[j+1]],w);
@@ -279,7 +285,7 @@ function diagnostic(a,wind,minutes=0,aiOn='off'){
   }
   return good.length?'Доступная масса для FL'+fl+': '+kg(Math.ceil(Math.min(...good)*1000/2.20462262185))+'–'+kg(Math.floor(Math.max(...good)*1000/2.20462262185)):'Для FL'+fl+' нет общего диапазона масс в соседних таблицах';
  };
- if(a.fl<150||a.fl>360)reasons.push('Эшелон FL'+a.fl+' вне FL150–FL360.');
+ if(a.fl<100||a.fl>360)reasons.push('Эшелон FL'+a.fl+' вне FL100–FL360.');
  if(Math.abs(wind)>100)reasons.push('Ветер '+wind+' kt вне ±100 kt.');
  {
   const w=startMass*2.20462262185/1000;
@@ -305,7 +311,7 @@ function calculate(){
  const a=Object.fromEntries(ids.map(id=>[id,+el(id).value]));
  const wind=+el('wind').value;
  const aiOn=antiIce();
- if(Object.values(a).some(x=>!Number.isFinite(x)||x<0)||!Number.isFinite(wind)||a.mass<=0||a.mass>23000||a.flow<=0||a.dist<=0||a.fuel>a.mass||a.reserveMinutes<0||a.appTime<4||a.reserveAltitude!==1500||a.landingFuel<0||a.fl<150||a.fl>360||Math.abs(wind)>100){const problems=[];if(a.fl<150||a.fl>360)problems.push('Эшелон FL'+a.fl+' вне FL150–FL360');if(Math.abs(wind)>100)problems.push('Ветер '+wind+' kt вне ±100 kt');if(a.dist<=0)problems.push('Расстояние должно быть больше 0 NM');if(a.mass<=0||a.mass>23000)problems.push('Масса '+a.mass+' кг вне выбранного диапазона 0–23 000 кг');if(a.flow<=0)problems.push('Расход в ожидании должен быть больше 0 кг/ч');if(a.fuel>a.mass)problems.push('Топливо '+a.fuel+' кг превышает введённую массу '+a.mass+' кг');if(a.appTime<4)problems.push('Approach Time должен быть не менее 4 минут');if(a.reserveMinutes<0)problems.push('Время резерва должно быть больше 0 мин');if(a.reserveAltitude<0||a.reserveAltitude!==1500)problems.push('Высота ожидания на запасном фиксирована: 1500 ft');if(a.landingFuel<0)problems.push('Остаток топлива после посадки не может быть отрицательным');return clear('Ошибки ввода: '+(problems.join('; ')||'проверьте числовые значения')+'.');}
+ if(Object.values(a).some(x=>!Number.isFinite(x)||x<0)||!Number.isFinite(wind)||a.mass<=0||a.mass>23000||a.flow<=0||a.dist<=0||a.fuel>a.mass||a.reserveMinutes<0||a.appTime<4||a.reserveAltitude!==1500||a.landingFuel<0||a.fl<100||a.fl>360||Math.abs(wind)>100){const problems=[];if(a.fl<100||a.fl>360)problems.push('Эшелон FL'+a.fl+' вне FL100–FL360');if(Math.abs(wind)>100)problems.push('Ветер '+wind+' kt вне ±100 kt');if(a.dist<=0)problems.push('Расстояние должно быть больше 0 NM');if(a.mass<=0||a.mass>23000)problems.push('Масса '+a.mass+' кг вне выбранного диапазона 0–23 000 кг');if(a.flow<=0)problems.push('Расход в ожидании должен быть больше 0 кг/ч');if(a.fuel>a.mass)problems.push('Топливо '+a.fuel+' кг превышает введённую массу '+a.mass+' кг');if(a.appTime<4)problems.push('Approach Time должен быть не менее 4 минут');if(a.reserveMinutes<0)problems.push('Время резерва должно быть больше 0 мин');if(a.reserveAltitude<0||a.reserveAltitude!==1500)problems.push('Высота ожидания на запасном фиксирована: 1500 ft');if(a.landingFuel<0)problems.push('Остаток топлива после посадки не может быть отрицательным');return clear('Ошибки ввода: '+(problems.join('; ')||'проверьте числовые значения')+'.');}
  
  // Check the entered aircraft mass against the cruise and descent tables BEFORE
  // burning holding fuel. Do not silently allow a high FL by waiting until the
@@ -369,7 +375,7 @@ function calculate(){
 }
 
 function updateDescentModeAvailability(){
- const low=Number(el('fl').value)===150;
+ const low=Number(el('fl').value)>=100&&Number(el('fl').value)<160;
  const select=el('descentMode');
  for(const option of select.options)option.disabled=low&&option.value!=='long';
  if(low)select.value='long';
