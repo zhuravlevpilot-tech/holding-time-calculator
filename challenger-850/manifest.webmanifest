@@ -2,7 +2,7 @@
   "id": "./",
   "name": "CL-600 Holding & Alternate Fuel Calculator",
   "short_name": "Holding Fuel",
-  "description": "Автономный вспомогательный калькулятор времени ожидания Challenger 850 / CL600-2B19, v6.17",
+  "description": "Автономный вспомогательный калькулятор времени ожидания Challenger 850 / CL600-2B19, v6.18",
   "lang": "ru",
   "start_url": "./index.html",
   "scope": "./",
