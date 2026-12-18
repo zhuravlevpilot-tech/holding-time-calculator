@@ -504,8 +504,7 @@ function renderVerticalProfile(a,wind,minutes,sc,insufficient){
  '<rect x="320" y="555" width="24" height="4" fill="#eaf0f9"/>'+t(344,577,'ВПП','#eaf0f9',11,'end')+
  t(180,598,'Горизонтальные расстояния здесь условные','#b9c8db',10,'middle')+'</svg>';
  const warn=insufficient?'<p class="profile-caption profile-warning">Недостаточно топлива: профиль условный, не подтверждает возможность ухода.</p>':'';
- target.innerHTML=warn+svg+
- '<p class="profile-caption">Высоты условно относительно аэродрома на уровне моря. Введённая дистанция заканчивается на 1500 ft. Точка перехода скорости, VMD в узлах, VREF и расстояния ожидания и захода не вычисляются. A/I OFF на снижении, ожидании на запасном и заходе. Не схема для навигации.</p>';
+ target.innerHTML=warn+svg;
  }catch(e){target.innerHTML='<p class="note">Не удалось отобразить профиль. Расчётные результаты не изменены.</p>';}
 }
 
