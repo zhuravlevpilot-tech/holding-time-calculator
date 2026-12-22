@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Gulfstream G450 Holding & Alternate Fuel Calculator",
+  "short_name": "Holding Fuel",
+  "description": "Автономный вспомогательный калькулятор времени ожидания Gulfstream G450, v4.0",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101927",
+  "theme_color": "#101927",
+  "icons": [
+    {
+      "src": "./icons/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
