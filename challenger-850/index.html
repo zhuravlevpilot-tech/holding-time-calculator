@@ -434,6 +434,7 @@ function calculate(){
  el('time').className='result '+(initial.available<0?'red':'green');
  el('status').textContent=initial.available<0?'Недостаточно топлива даже для немедленного ухода по этой модели: дефицит '+fmt(-initial.available)+'.':'';
  renderVerticalProfile(a,wind,minutes,sc,initial.available<0);
+ try{window.__aviationPilotAnalytics?.calculationCompleted();}catch(_){}
 }
 
 
@@ -551,4 +552,96 @@ clear('');
  note.addEventListener('animationend',function(e){if(e.animationName==='ff-note-flash')note.classList.remove('ff-flash');});
  document.getElementById('reset').addEventListener('click',function(){clearTimeout(pending);lastValue=field.value;note.classList.remove('ff-flash');});
 })();
-</script><style>#avi-feedback{margin:16px 0;color:#bfe6ff;background:#1b3048;border:1px solid #608bb5;border-radius:16px;padding:14px;box-sizing:border-box;width:100%}#avi-feedback summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;font-size:20px;font-weight:700}#avi-feedback summary::-webkit-details-marker{display:none}#avi-feedback summary:after{content:'▾';margin-left:auto}#avi-feedback[open] summary:after{content:'▴'}#avi-feedback form{display:grid;gap:10px;margin-top:14px}#avi-feedback label{display:block;color:#c4d6e8;font-size:15px}#avi-feedback textarea,#avi-feedback input:not([type=checkbox]),#avi-feedback select{box-sizing:border-box;width:100%;font:inherit;color:#edf3fb;background:#101927;border:1px solid #608bb5;border-radius:10px;padding:10px}#avi-feedback button{width:100%;margin:0;font-size:clamp(13px,4vw,17px)!important;line-height:1.25!important;padding:12px 6px!important;min-height:44px!important;height:auto!important;white-space:nowrap!important;border-radius:14px!important}#avi-feedback [role=status][data-success=true]{color:#69deae!important}#avi-feedback small{color:#b6c6dc}#avi-feedback label.avi-attach{display:flex;align-items:center;gap:10px}#avi-feedback input[type=checkbox]{width:22px!important;height:22px!important;min-width:22px!important;margin:0!important;padding:0!important;flex:none}</style><details id="avi-feedback"><summary><svg aria-hidden="true" width="44" height="44" viewBox="0 0 64 64" fill="none" stroke="#a8d8ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="22" width="30" height="21" rx="3"/><path d="M18 24 L32 34 L46 24 M8 29 A24 24 0 0 1 51 14 M40 14 L52 15 L51 4 M56 35 A24 24 0 0 1 13 50 M24 50 L12 49 L13 60"/></svg>Обратная связь</summary><form id="avi-feedback-form" action="https://formspree.io/f/xzegajnq" method="POST"><label>Категория сообщения<select name="category"><option>Предложение по улучшению</option><option>Ошибка в расчётах</option><option>Замечание по интерфейсу</option><option>Запрос другого типа ВС</option><option>Другое</option></select></label><label>Ваше сообщение<textarea name="message" required maxlength="5000" rows="4" placeholder="Напишите ваше сообщение"></textarea></label><label>Ваш E-mail (необязательно)<input type="email" name="email" maxlength="254" placeholder="pilot@example.com" autocomplete="email"></label><label>Ваш Telegram (необязательно)<input name="telegram" maxlength="200" placeholder="@username"></label><small>Укажите контактные данные, если хотите получить ответ разработчика.</small><label class="avi-attach"><input type="checkbox" name="attach"> Приложить текущие параметры расчёта</label><small>Не указывайте конфиденциальные сведения. Черновик сохраняется на устройстве, отправка только по вашей команде при наличии интернета.</small><button type="submit">Отправить разработчику</button><small role="status" aria-live="polite"></small></form></details><script>(()=>{'use strict';const f=document.getElementById('avi-feedback-form'),s=f.querySelector('[role=status]'),b=f.querySelector('button'),key='avi-feedback-draft:'+location.pathname;const fields=['category','message','email','telegram','attach'];function save(){s.removeAttribute('data-success');try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(fields.map(k=>[k,k==='attach'?f.elements[k].checked:f.elements[k].value]))));}catch(e){s.textContent='Не удалось сохранить черновик на устройстве.';}}try{const d=JSON.parse(localStorage.getItem(key)||'null');if(d)for(const k of fields){if(k==='attach')f.elements[k].checked=!!d[k];else if(typeof d[k]==='string')f.elements[k].value=d[k];}}catch(e){}f.addEventListener('input',save);f.addEventListener('change',save);f.addEventListener('submit',async e=>{e.preventDefault();if(b.disabled)return;s.removeAttribute('data-success');if(!f.elements.message.value.trim()){s.textContent='Введите сообщение.';return;}save();if(!navigator.onLine){s.textContent='Нет интернета. Повторите отправку позже.';return;}const data=new FormData(f);data.delete('attach');if(!f.elements.email.value.trim())data.delete('email');if(!f.elements.telegram.value.trim())data.delete('telegram');data.set('calculator',"Holding Challenger 850");data.set('version',"6.27");data.set('date',new Date().toISOString());if(f.querySelector('input[name="attach"]').checked){const specs={"fl":["Flight Level","FL"],"mass":["Aircraft Weight","kg"],"isa":["Δ ISA","°C","0"],"fuel":["Fuel on Board","kg"],"flow":["Fuel Flow","kg/h"],"descentMode":["Descent Mode",""],"dist":["ALTN Distance","NM"],"wind":["Headwind / Tailwind","kt","0"],"reserveMinutes":["ALTN Holding Time","min"],"reserveAltitude":["ALTN Holding Altitude","ft"],"appTime":["Approach Time","min"],"landingFuel":["Fuel at MAPt","kg"]},outs={"time":"Время ожидания до начала полёта на запасной","minimum":"Minimum Fuel","cruiseDistance":"Cruise Distance to TOD","cruiseFuelOut":"Cruise Fuel to TOD","alternateOut":"Alternate Fuel","arrivalMass":"Arrival Weight","reserveOut":"ALTN Holding Fuel","landingBuffer":"Required Fuel at MAPt","status":"Предупреждения"},lines=[],results=[];for(const [id,[label,unit,def]] of Object.entries(specs)){const el=document.getElementById(id);if(!el)continue;let value=el.type==='checkbox'?(el.checked?'ON':'OFF'):el.value.trim();if(el.validity?.badInput)value='Некорректный ввод';else if(!value)value=def??'Не указано';if(id==='correction')value=value.replace(/%$/,'').trim().replace(',','.');if(unit==='FL'&&/^\d+$/.test(value))value='FL'+value;else if(unit!=='FL'&&unit&&value!=='Не указано'&&value!=='Некорректный ввод')value+=' '+unit; if(el.type==='select-one'&&unit==='')value=el.selectedOptions[0]?.textContent.trim()||value;lines.push(label+': '+value);}const ai=document.querySelector('input[name="antiIce"]:checked');if(ai)lines.push('Anti-Ice: '+({off:'OFF',cowl:'COWL',both:'COWL + WING'}[ai.value]||ai.value));for(const [id,label] of Object.entries(outs)){const el=document.getElementById(id);if(!el)continue;const value=el.textContent.trim();if(value&&!/^[-—:\s]+$/.test(value))results.push(label+': '+value);}const report='Исходные данные (текущие поля; могут отличаться от последнего расчёта):\n'+lines.join('\n')+'\n\nРезультаты (отображаемые; проверьте актуальность):\n'+(results.join('\n')||'Нет отображаемых результатов');data.set('message',f.elements.message.value+'\n\n--- Параметры расчёта ---\n'+report);} b.disabled=true;s.removeAttribute('data-success');s.textContent='Отправка…';try{const res=await fetch(f.action,{method:'POST',body:data,headers:{Accept:'application/json'}});if(!res.ok)throw Error('HTTP '+res.status);f.reset();try{localStorage.removeItem(key);}catch(e){}s.setAttribute('data-success','true');s.textContent='Спасибо! Ваше сообщение принято сервисом.';}catch(e){s.textContent='Отправка не подтверждена. Повторите позже.';}finally{b.disabled=false;}});})();</script></body></html>
+</script><style>#avi-feedback{margin:16px 0;color:#bfe6ff;background:#1b3048;border:1px solid #608bb5;border-radius:16px;padding:14px;box-sizing:border-box;width:100%}#avi-feedback summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;font-size:20px;font-weight:700}#avi-feedback summary::-webkit-details-marker{display:none}#avi-feedback summary:after{content:'▾';margin-left:auto}#avi-feedback[open] summary:after{content:'▴'}#avi-feedback form{display:grid;gap:10px;margin-top:14px}#avi-feedback label{display:block;color:#c4d6e8;font-size:15px}#avi-feedback textarea,#avi-feedback input:not([type=checkbox]),#avi-feedback select{box-sizing:border-box;width:100%;font:inherit;color:#edf3fb;background:#101927;border:1px solid #608bb5;border-radius:10px;padding:10px}#avi-feedback button{width:100%;margin:0;font-size:clamp(13px,4vw,17px)!important;line-height:1.25!important;padding:12px 6px!important;min-height:44px!important;height:auto!important;white-space:nowrap!important;border-radius:14px!important}#avi-feedback [role=status][data-success=true]{color:#69deae!important}#avi-feedback small{color:#b6c6dc}#avi-feedback label.avi-attach{display:flex;align-items:center;gap:10px}#avi-feedback input[type=checkbox]{width:22px!important;height:22px!important;min-width:22px!important;margin:0!important;padding:0!important;flex:none}</style><details id="avi-feedback"><summary><svg aria-hidden="true" width="44" height="44" viewBox="0 0 64 64" fill="none" stroke="#a8d8ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="22" width="30" height="21" rx="3"/><path d="M18 24 L32 34 L46 24 M8 29 A24 24 0 0 1 51 14 M40 14 L52 15 L51 4 M56 35 A24 24 0 0 1 13 50 M24 50 L12 49 L13 60"/></svg>Обратная связь</summary><form id="avi-feedback-form" action="https://formspree.io/f/xzegajnq" method="POST"><label>Категория сообщения<select name="category"><option>Предложение по улучшению</option><option>Ошибка в расчётах</option><option>Замечание по интерфейсу</option><option>Запрос другого типа ВС</option><option>Другое</option></select></label><label>Ваше сообщение<textarea name="message" required maxlength="5000" rows="4" placeholder="Напишите ваше сообщение"></textarea></label><label>Ваш E-mail (необязательно)<input type="email" name="email" maxlength="254" placeholder="pilot@example.com" autocomplete="email"></label><label>Ваш Telegram (необязательно)<input name="telegram" maxlength="200" placeholder="@username"></label><small>Укажите контактные данные, если хотите получить ответ разработчика.</small><label class="avi-attach"><input type="checkbox" name="attach"> Приложить текущие параметры расчёта</label><small>Не указывайте конфиденциальные сведения. Черновик сохраняется на устройстве, отправка только по вашей команде при наличии интернета.</small><button type="submit">Отправить разработчику</button><small role="status" aria-live="polite"></small></form></details><script>(()=>{'use strict';const f=document.getElementById('avi-feedback-form'),s=f.querySelector('[role=status]'),b=f.querySelector('button'),key='avi-feedback-draft:'+location.pathname;const fields=['category','message','email','telegram','attach'];function save(){s.removeAttribute('data-success');try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(fields.map(k=>[k,k==='attach'?f.elements[k].checked:f.elements[k].value]))));}catch(e){s.textContent='Не удалось сохранить черновик на устройстве.';}}try{const d=JSON.parse(localStorage.getItem(key)||'null');if(d)for(const k of fields){if(k==='attach')f.elements[k].checked=!!d[k];else if(typeof d[k]==='string')f.elements[k].value=d[k];}}catch(e){}f.addEventListener('input',save);f.addEventListener('change',save);f.addEventListener('submit',async e=>{e.preventDefault();if(b.disabled)return;s.removeAttribute('data-success');if(!f.elements.message.value.trim()){s.textContent='Введите сообщение.';return;}save();if(!navigator.onLine){s.textContent='Нет интернета. Повторите отправку позже.';return;}const data=new FormData(f);data.delete('attach');if(!f.elements.email.value.trim())data.delete('email');if(!f.elements.telegram.value.trim())data.delete('telegram');data.set('calculator',"Holding Challenger 850");data.set('version',"6.27");data.set('date',new Date().toISOString());if(f.querySelector('input[name="attach"]').checked){const specs={"fl":["Flight Level","FL"],"mass":["Aircraft Weight","kg"],"isa":["Δ ISA","°C","0"],"fuel":["Fuel on Board","kg"],"flow":["Fuel Flow","kg/h"],"descentMode":["Descent Mode",""],"dist":["ALTN Distance","NM"],"wind":["Headwind / Tailwind","kt","0"],"reserveMinutes":["ALTN Holding Time","min"],"reserveAltitude":["ALTN Holding Altitude","ft"],"appTime":["Approach Time","min"],"landingFuel":["Fuel at MAPt","kg"]},outs={"time":"Время ожидания до начала полёта на запасной","minimum":"Minimum Fuel","cruiseDistance":"Cruise Distance to TOD","cruiseFuelOut":"Cruise Fuel to TOD","alternateOut":"Alternate Fuel","arrivalMass":"Arrival Weight","reserveOut":"ALTN Holding Fuel","landingBuffer":"Required Fuel at MAPt","status":"Предупреждения"},lines=[],results=[];for(const [id,[label,unit,def]] of Object.entries(specs)){const el=document.getElementById(id);if(!el)continue;let value=el.type==='checkbox'?(el.checked?'ON':'OFF'):el.value.trim();if(el.validity?.badInput)value='Некорректный ввод';else if(!value)value=def??'Не указано';if(id==='correction')value=value.replace(/%$/,'').trim().replace(',','.');if(unit==='FL'&&/^\d+$/.test(value))value='FL'+value;else if(unit!=='FL'&&unit&&value!=='Не указано'&&value!=='Некорректный ввод')value+=' '+unit; if(el.type==='select-one'&&unit==='')value=el.selectedOptions[0]?.textContent.trim()||value;lines.push(label+': '+value);}const ai=document.querySelector('input[name="antiIce"]:checked');if(ai)lines.push('Anti-Ice: '+({off:'OFF',cowl:'COWL',both:'COWL + WING'}[ai.value]||ai.value));for(const [id,label] of Object.entries(outs)){const el=document.getElementById(id);if(!el)continue;const value=el.textContent.trim();if(value&&!/^[-—:\s]+$/.test(value))results.push(label+': '+value);}const report='Исходные данные (текущие поля; могут отличаться от последнего расчёта):\n'+lines.join('\n')+'\n\nРезультаты (отображаемые; проверьте актуальность):\n'+(results.join('\n')||'Нет отображаемых результатов');data.set('message',f.elements.message.value+'\n\n--- Параметры расчёта ---\n'+report);} b.disabled=true;s.removeAttribute('data-success');s.textContent='Отправка…';try{const res=await fetch(f.action,{method:'POST',body:data,headers:{Accept:'application/json'}});if(!res.ok)throw Error('HTTP '+res.status);f.reset();try{localStorage.removeItem(key);}catch(e){}s.setAttribute('data-success','true');s.textContent='Спасибо! Ваше сообщение принято сервисом.';}catch(e){s.textContent='Отправка не подтверждена. Повторите позже.';}finally{b.disabled=false;}});})();</script>
+<!-- Aviation Analytics v1.0 — isolated pilot; production collection locked -->
+<script>
+/* Aviation Analytics v1.0 — staging only, 2026-12-23. */
+(function(root, factory){
+  if(typeof module==='object' && module.exports) module.exports=factory();
+  else root.AviationAnalytics=factory();
+})(typeof globalThis!=='undefined'?globalThis:this,function(){
+  'use strict';
+  const ID=115404807, ORIGIN='https://zhuravlevpilot-tech.github.io';
+  const DEV='aviation.analytics.developer.v1';
+  const PRODUCTS=Object.freeze({cl600_holding:Object.freeze({path:'/holding-time-calculator/challenger-850/',version:'6.29'})});
+  const GOALS=Object.freeze({download:'avi_download_click',calculation:'avi_calculation_completed',pwa:'avi_pwa_first_online'});
+  function storage(w){try{const s=w.localStorage; s.getItem(DEV); return s;}catch(_){return null;}}
+  function developer(w){try{const s=storage(w);return !s || s.getItem(DEV)==='1';}catch(_){return true;}}
+  function setDeveloper(w,value){
+    try{const s=storage(w);if(!s)return false;s.setItem(DEV,value?'1':'0');return s.getItem(DEV)===(value?'1':'0');}catch(_){return false;}
+  }
+  function consumeDeveloperCommand(w){
+    try{const hash=w.location.hash; if(hash!=='#avi-dev=1' && hash!=='#avi-dev=0')return false;
+      setDeveloper(w,hash==='#avi-dev=1');
+      try{w.history.replaceState(null,'',w.location.pathname+w.location.search);}catch(_){}
+      return true; // This navigation never initializes analytics, even when disabling developer mode.
+    }catch(_){return true;}
+  }
+  function create(w,options){
+    const opts=options||{}, productId=opts.productId, product=Object.hasOwn(PRODUCTS,productId)?PRODUCTS[productId]:null, isCatalog=opts.page==='holding_catalog';
+    const valid=!!product && (opts.page===undefined || opts.page==='calculator' || isCatalog);
+    const allowAnalytics=typeof opts.allowAnalytics==='function'?opts.allowAnalytics:()=>false;
+    const path=isCatalog?'/holding-time-calculator/catalog.html':product?.path;
+    const title=isCatalog?'Holding calculator catalog':'CL-600 Holding';
+    const expectedPath=()=>{try{return w.location.pathname===path || (!isCatalog && w.location.pathname===path+'index.html');}catch(_){return false;}};
+    let command=consumeDeveloperCommand(w), requested=false, initialized=false, failed=false, pwaPending=false, destroyed=false;
+    let api=null;
+    function permitted(){
+      try{return valid && !command && !destroyed && !failed && w.location.origin===ORIGIN && expectedPath() && !w.location.search && !w.location.hash && !developer(w) && w.navigator.onLine===true && allowAnalytics()===true;}catch(_){return false;}
+    }
+    function call(method,...args){try{if(!permitted() || !initialized || typeof api!=='function')return false;api(ID,method,...args);return true;}catch(_){return false;}}
+    function event(key,callback){
+      if(!Object.hasOwn(GOALS,key))return false;
+      const params={calculator:productId,version:product.version};
+      return callback?call('reachGoal',GOALS[key],params,callback):call('reachGoal',GOALS[key],params);
+    }
+    function firstPwa(){
+      if(isCatalog || !permitted() || !initialized || pwaPending)return false;
+      try{
+        const standalone=w.navigator.standalone===true || w.matchMedia('(display-mode: standalone)').matches;
+        if(!standalone)return false;
+        const s=storage(w), key='aviation.analytics.pwa.v1.'+productId;
+        if(!s || s.getItem(key)==='1')return false;
+        pwaPending=true;
+        const accepted=event('pwa',()=>{try{if(permitted())s.setItem(key,'1');}catch(_){} });
+        if(!accepted)pwaPending=false;
+        return accepted;
+      }catch(_){return false;}
+    }
+    function start(){
+      requested=true;
+      if(!permitted())return false;
+      if(initialized){firstPwa();return true;}
+      try{
+        // No collision with an independently installed tracker.
+        if(typeof w.ym!=='undefined'){failed=true;return false;}
+        const queue=function(){(queue.a=queue.a||[]).push(arguments);};queue.l=Date.now();w.ym=queue;
+        // Use the live global function once the provider replaces its bootstrap stub.
+        api=(...args)=>w.ym(...args);
+        const tag=w.document.createElement('script');tag.async=true;tag.referrerPolicy='no-referrer';
+        tag.src='https://mc.yandex.ru/metrika/tag.js?id='+ID;
+        tag.onerror=()=>{failed=true;};
+        const cleanRef=''; // No raw incoming URL or query string forwarded by our own calls.
+        api(ID,'init',{defer:true,webvisor:false,clickmap:false,trackLinks:false,trackHash:false,sendTitle:false,accurateTrackBounce:false,ssr:false,url:ORIGIN+path,referrer:cleanRef});
+        initialized=true;
+        if(!call('hit',ORIGIN+path,{title,referer:cleanRef,params:{calculator:isCatalog?'holding_catalog':productId,version:isCatalog?'catalog':product.version}})){failed=true;return false;}
+        w.document.head.appendChild(tag);
+        firstPwa();return true;
+      }catch(_){failed=true;return false;}
+    }
+    function online(){if(requested)start();}
+    function hashchange(){if(consumeDeveloperCommand(w)){command=true;try{w.location.reload();}catch(_){} }}
+    try{w.addEventListener('online',online);w.addEventListener('hashchange',hashchange);}catch(_){}
+    return Object.freeze({start,downloadClicked:()=>event('download'),calculationCompleted:()=>isCatalog?false:event('calculation'),
+      stop:()=>{destroyed=true;try{w.removeEventListener('online',online);w.removeEventListener('hashchange',hashchange);}catch(_){}},
+      // Requires reload for complete removal of an already-loaded third-party script.
+      setDeveloperMode:(enabled)=>{const ok=setDeveloper(w,enabled===true);command=true;return ok;},
+      isDeveloper:()=>developer(w)});
+  }
+  return Object.freeze({version:'1.0',counterId:ID,goals:GOALS,create,setDeveloperMode:setDeveloper});
+});
+</script>
+<script>
+(function(){try{window.__aviationPilotAnalytics=AviationAnalytics.create(window,{productId:'cl600_holding',page:'calculator',allowAnalytics:()=>false});window.__aviationPilotAnalytics.start();}catch(_){} })();
+</script>
+</body></html>
