@@ -1,5 +1,5 @@
 const PREFIX = 'g450-holding-' + self.registration.scope + '-';
-const CACHE = PREFIX + 'v4.0-icons-2';
+const CACHE = PREFIX + 'v4.0-icons-2-ui-1';
 const scope = new URL(self.registration.scope);
 const canonical = new URL('index.html', scope).href;
 const pages = new Set([scope.pathname, new URL('index.html',scope).pathname, new URL('G450_Holding_Time_Calculator_v3_8_TEST.html',scope).pathname]);
