@@ -1,5 +1,5 @@
 const PREFIX = 'cl600-holding-' + self.registration.scope + '-';
-const CACHE = PREFIX + 'v6-22-pwa-22-profile-design2-zero1-scope1'+'-feedback-6.23'+'-reply-6.24'+'-report-6.25'+'-format-6.26'+'-feedback-ui-6.27';
+const CACHE = PREFIX + 'v6-22-pwa-22-profile-design2-zero1-scope1'+'-feedback-6.23'+'-reply-6.24'+'-report-6.25'+'-format-6.26'+'-feedback-ui-6.27'+'-fl-select-6.28';
 const ASSETS = ['./','./index.html','./manifest.webmanifest','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install', event => {event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS.map(path => new Request(path, {cache: 'reload'})))).then(() => self.skipWaiting()));});
 self.addEventListener('activate', event => {event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));});
