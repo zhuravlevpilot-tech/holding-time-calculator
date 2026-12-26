@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Isolated analytics</title></head><body><script>(function(){'use strict';
+const ID=115407466,ORIGIN='https://zhuravlevpilot-tech.github.io',URL='https://zhuravlevpilot-tech.github.io/holding-time-calculator/analytics-pilot-cl850-v2/',META=Object.freeze({calculator:'cl600_holding',version:'6.29'}),GOALS=Object.freeze({download:'avi_download_click',calculation:'avi_calculation_completed',pwa:'avi_pwa_first_online'});
+let nonce=null,last=0,ready=false,hit=false,pwa=false,stub=null,queued=false,signal=false,loaded=false;
+function ack(id,ok){parent.postMessage({protocol:'avi-bridge-v2',nonce,id,ok:!!ok},ORIGIN);}
+function hooked(){return Array.isArray(stub?.a)&&typeof stub.a.push==='function'&&stub.a.push!==Array.prototype.push;}
+function sdkReady(){return loaded&&signal&&typeof window.ym==='function'&&(window.ym!==stub||hooked());}
+function init(id){if(typeof window.ym!=='undefined'){ack(id,false);return;}let done=false,timer;
+ const name='yacounter'+ID+'inited';const tag=document.createElement('script');
+ const finish=ok=>{if(done)return;done=true;clearTimeout(timer);document.removeEventListener(name,onReady);tag.onload=null;tag.onerror=null;ready=ok;if(!ok){try{if(stub?.a?.push===Array.prototype.push)stub.a.length=0;tag.remove();}catch(_){}}ack(id,ok);};
+ const check=()=>{if(loaded&&signal)finish(sdkReady());};
+ const onReady=()=>{signal=true;check();};document.addEventListener(name,onReady);
+ stub=function(){const method=arguments[1];if(arguments[0]!==ID)return;if(method==='init'&&!queued){queued=true;return stub.a.push(arguments);}if(ready&&hooked()&&['hit','reachGoal'].includes(method))return stub.a.push(arguments);};stub.a=[];stub.l=Date.now();window.ym=stub;
+ timer=setTimeout(()=>finish(false),8000);tag.async=true;tag.referrerPolicy='no-referrer';tag.src='https://mc.yandex.ru/metrika/tag.js';tag.onload=()=>{loaded=true;check();};tag.onerror=()=>finish(false);
+ try{window.ym(ID,'init',{defer:true,triggerEvent:true,webvisor:false,clickmap:false,trackLinks:false,trackHash:false,sendTitle:false,accurateTrackBounce:false,ssr:false,ecommerce:false,disableYtm:true,childIframe:false,url:URL,referrer:''});if(!queued){finish(false);return;}document.head.appendChild(tag);}catch(_){finish(false);}
+}
+if(window===parent||location.origin!==ORIGIN)return; // location URL origin remains canonical even when document origin is opaque
+// Reject use outside the opaque sandbox: ordinary same-origin frame could read parent DOM.
+try{void parent.document;return;}catch(_){}
+window.addEventListener('message',ev=>{
+ if(ev.source!==parent||ev.origin!==ORIGIN)return;const d=ev.data;if(!d||Object.keys(d).length!==4||d.protocol!=='avi-bridge-v2'||typeof d.nonce!=='string'||!(/^[0-9a-f]{32}$/).test(d.nonce)||!Number.isSafeInteger(d.id)||d.id<=last||!['init','hit','download','calculation','pwa'].includes(d.kind))return;
+ if(nonce===null){if(d.kind!=='init'||d.id!==1)return;nonce=d.nonce;last=d.id;init(d.id);return;}
+ if(d.nonce!==nonce)return;last=d.id;
+ if(!ready||!sdkReady()||d.kind==='init'){ack(d.id,false);return;}
+ try{if(d.kind==='hit'){if(hit){ack(d.id,false);return;}hit=true;window.ym(ID,'hit',URL,{title:'Aviation Analytics CL850 PILOT v2',referer:'',params:{...META}});}
+ else {if(!hit||(d.kind==='pwa'&&pwa)){ack(d.id,false);return;}if(d.kind==='pwa')pwa=true;window.ym(ID,'reachGoal',GOALS[d.kind],{...META});}ack(d.id,true);}catch(_){ack(d.id,false);}
+});
+})();</script></body></html>

@@ -1,0 +1,558 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-src 'self'"><title>Holding Time Calculator</title><meta name="theme-color" content="#101923"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AVI CL850 TEST 2"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-180.png"><style>:root{font-family:system-ui,-apple-system,Arial;color-scheme:dark;background:#101923;color:#f0f5f9}*{box-sizing:border-box}body{margin:0;padding:18px;max-width:780px;margin-inline:auto}h1{font-size:clamp(18px,5.65vw,29px);margin:0;white-space:nowrap;letter-spacing:-0.3px}header{padding:18px 0 22px}small,.muted{color:#a9b8c6}.tag{font-size:12px;color:#a9b8c6;margin-top:8px}.panel{background:#1b2937;border:1px solid #324658;border-radius:15px;padding:17px;margin-bottom:15px}h2{font-size:17px;margin:0 0 16px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}label{font-size:13px;color:#c5d1dc;display:block}input{display:block;width:100%;background:#0e1822;color:#fff;border:1px solid #456076;border-radius:9px;padding:12px;font-size:18px;margin-top:6px;font-variant-numeric:tabular-nums}select{display:block;width:100%;background:#0e1822;color:#fff;border:1px solid #456076;border-radius:9px;padding:12px;font-size:16px;margin-top:6px}input:focus{outline:2px solid #64b6dc}.result{font-size:44px;font-weight:750;letter-spacing:1px;margin:5px 0}.green{color:#72e0b5}.red{color:#ffb2a6}#time.result.red{color:#ff3333}.stat{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #354758;padding:10px 0}.stat:last-child{border:0}.minimum-highlight{color:#ffd75e;align-items:flex-start}.minimum-copy{min-width:0;flex:1;overflow-wrap:normal;word-break:normal;hyphens:none}.minimum-title{display:block;font-size:21px;line-height:1.3;font-weight:650}.minimum-detail{display:block;font-size:14px;line-height:1.5;font-weight:500;margin-top:4px}.minimum-highlight strong{color:#ffd75e;font-size:21px;white-space:nowrap;flex-shrink:0}.version-details{margin-top:9px;font-size:12px;color:#a9b8c6}.version-details summary{cursor:pointer;display:inline-block;list-style:none;user-select:none}.version-details summary::-webkit-details-marker{display:none}.version-details summary::before{content:"▸ ";color:#ffd75e}.version-details[open] summary::before{content:"▾ "}.version-details .version-info{margin-top:7px;line-height:1.6}.note{font-size:13px;line-height:1.6;color:#bccbd8}button{background:#3c91bc;color:white;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer}#status{font-size:14px;line-height:1.5} @media(max-width:440px){.fields{grid-template-columns:1fr}.result{font-size:37px}}.title-details{margin-top:0;color:inherit}.title-details summary{display:block}.title-details summary::before{content:none!important}.title-details summary h1{margin:0}.title-details .version-info{margin-top:16px;background:#101f33;border:2px solid #384b65;border-radius:24px;padding:28px 16px;text-align:center;color:#f0f5ff}.about-title{font-size:clamp(19px,5.3vw,29px);font-weight:750;line-height:1.25;margin:0 0 25px}.about-version{font-size:clamp(17px,4.5vw,23px);color:#aab9cf;margin-bottom:25px}.about-label{font-size:clamp(17px,4.5vw,23px);margin-bottom:22px}.about-author{font-size:clamp(24px,6vw,35px);font-weight:750;color:#69deae;margin-bottom:24px}.about-close{font-size:clamp(14px,3.7vw,18px);line-height:1.5;color:#aab9cf}.ai-block{grid-column:1/-1;background:#1b2937;border:1px solid #324658;border-radius:12px;padding:15px}.ai-heading{font-size:16px;font-weight:650;color:#f0f5f9;margin-bottom:14px}.ai-options{display:flex;flex-direction:column;gap:12px}.ai-choice{display:flex;align-items:center;gap:11px;font-size:15px;color:#e2eaf1;cursor:pointer}.ai-choice input{display:inline-block;width:18px;height:18px;margin:0;accent-color:#6ee0ac;flex-shrink:0}.ai-choice.selected span{color:#6ee0ac;font-weight:650}.ai-description{margin-top:15px;padding-top:12px;border-top:1px solid #324658;color:#afc0ce;font-size:13px;line-height:1.5}.ai-choice.locked{cursor:not-allowed;color:#8a98a5}.ai-choice.locked span{color:#8a98a5;font-weight:400}.ai-choice.locked input{opacity:.55;cursor:not-allowed}
+/* v6.27 — visual alignment with Fuel Calculator Challenger 850; calculation JS unchanged */
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#101927;color:#eaf0f9}
+body{padding:18px 14px 42px;max-width:820px}
+header{padding:10px 0 20px}
+h1{font-size:clamp(22px,5.3vw,37px);font-weight:800;letter-spacing:-.7px;line-height:1.12}
+.tag{font-size:15px;line-height:1.4;color:#a7b8d0;margin-top:8px}
+.panel{background:#1a2c41;border:1px solid #324c70;border-radius:24px;padding:20px 18px;margin-bottom:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+h2{font-size:clamp(21px,5.6vw,28px);line-height:1.2;margin:0 0 18px;font-weight:750}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.fields + .fields{margin-top:18px}
+.fields>label{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;line-height:1.3;font-size:clamp(14px,3.9vw,18px);overflow-wrap:normal;word-break:normal;hyphens:none;color:#b9c8db}
+.fields>label>input,.fields>label>select{margin-top:auto;height:64px;min-height:64px;min-width:0}
+input:not([type=radio]),select{background:#061a33;color:#fff;border:1.5px solid #516c95;border-radius:17px;padding:13px 15px;font-size:clamp(19px,5vw,26px);line-height:1.15}
+input::placeholder{color:#8295ad;opacity:.75}
+input:focus,select:focus{outline:2px solid #77b5f6;outline-offset:1px}
+.ai-block{border:1px solid #496381;background:#14283b;border-radius:17px;padding:16px;margin-top:2px}
+.ai-heading{font-size:clamp(17px,4.5vw,21px);line-height:1.3;font-weight:750;margin-bottom:15px}
+.ai-choice{font-size:clamp(15px,4vw,18px)}
+.ai-description{font-size:14px;line-height:1.45}
+button,#run{display:block;width:100%;background:#6aa8f0;color:#081525;border:0;border-radius:20px;font-size:clamp(21px,5.5vw,28px);font-weight:800;padding:18px 15px;margin-top:8px;min-height:64px}
+#reset{font-size:17px;min-height:52px;padding:13px}
+.note{font-size:clamp(13px,3.6vw,16px);line-height:1.55;color:#bdcbdb}
+.result{font-size:clamp(38px,10vw,52px);letter-spacing:0}
+.stat{gap:14px;padding:13px 0;font-size:clamp(14px,3.8vw,17px);line-height:1.4;align-items:flex-start}
+.stat strong{white-space:nowrap;text-align:right}
+.minimum-title{font-size:clamp(18px,5vw,23px)}
+.minimum-detail{font-size:clamp(13px,3.6vw,16px)}
+.minimum-highlight strong{font-size:clamp(18px,5vw,23px)}
+/* Restore minimum fuel result typography and placement from early v6.x layout. */
+.minimum-highlight{gap:12px;padding:10px 0;align-items:flex-start}
+.minimum-highlight .minimum-title{font-size:21px;line-height:1.3;font-weight:650}
+.minimum-highlight .minimum-detail{font-size:14px;line-height:1.5;font-weight:500;margin-top:4px}
+.minimum-highlight strong#minimum{font-size:21px;line-height:1.3;white-space:nowrap;flex-shrink:0;text-align:right}
+.version-details .version-info{background:#101f33;border-radius:22px}
+@media(max-width:440px){.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.panel{padding:17px 14px}.fields>label>input{padding:12px 10px}.ai-block{grid-column:1/-1}.stat{gap:9px}}
+@media(max-width:340px){.fields{grid-template-columns:1fr}}
+
+/* v6.27 — expandable explanatory sections, calculation logic untouched */
+.compact-details{margin-top:14px;border:1px solid #496381;border-radius:16px;background:#14283b;overflow:hidden}
+.compact-details>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:15px 16px;color:#9fcbff;font-size:clamp(17px,4.6vw,22px);font-weight:650;line-height:1.3;user-select:none}
+.compact-details>summary::-webkit-details-marker{display:none}
+.compact-details>summary::before{content:"▶";font-size:.8em;flex-shrink:0;transition:transform .15s}
+.compact-details[open]>summary::before{transform:rotate(90deg)}
+.compact-details[open]>summary{border-bottom:1px solid #354758}
+.details-content{padding:10px 16px 16px}
+.details-content .stat{font-size:clamp(14px,3.8vw,17px)}
+.details-content .note{margin:5px 0 0}
+.result-details .stat:last-child{border-bottom:0}
+/* v6.27 — aviation English units and field-label consistency */
+.fields>label{font-weight:450;letter-spacing:0;overflow-wrap:normal}
+.fields>label>input::placeholder{font-weight:400;color:#8396ae;opacity:.65}
+@media(max-width:440px){.fields>label{font-size:clamp(13px,3.75vw,17px)}}
+
+/* Input sizing aligned with Challenger 850 Fuel Calculator: labels more legible,
+   compact controls; typed-value font size intentionally unchanged. */
+.fields>label{font-size:clamp(16px,4.3vw,19px);line-height:1.3;gap:7px}
+.fields>label>input,.fields>label>select{height:48px;min-height:48px;padding-top:8px;padding-bottom:8px;border-radius:11px}
+@media(max-width:440px){.fields>label>input,.fields>label>select{height:48px;min-height:48px;padding-top:8px;padding-bottom:8px}}
+
+/* v6.27: result labels and values displayed vertically, calculation untouched */
+.holding-time-title{font-size:21px;line-height:1.3;font-weight:650;color:#72e0b5}
+.minimum-highlight{display:block}
+.minimum-highlight .minimum-copy{display:block;width:100%}
+.minimum-highlight strong#minimum{display:block;width:100%;font-size:clamp(38px,10vw,52px);font-weight:750;line-height:1.2;letter-spacing:0;text-align:left;white-space:nowrap;color:#ffd75e;margin:5px 0}
+ .ff-ai-note{grid-column:1/-1;border:1px solid #c49c42;border-radius:10px;padding:11px 12px;color:#ffd75e;background:#2c291e;font-size:15px;font-weight:650;line-height:1.45;overflow-wrap:normal;word-break:normal}.ai-model-warning{border-left:3px solid #ffd75e;padding:9px 11px;margin:0 0 14px;background:#2c291e;color:#ffd75e;font-size:13px;line-height:1.5}.model-scope{font-size:12px;color:#ffd75e;margin:4px 0 8px;line-height:1.4}.lrc-preview{grid-column:1/-1;min-width:0;background:#172c41;border:1px solid #527ba2;border-radius:15px;padding:10px;text-align:center;color:#e8f3ff}.lrc-title{font-size:clamp(21px,5.6vw,28px);line-height:1.2;font-weight:550;margin:0 0 8px;text-align:center;white-space:nowrap;letter-spacing:-.2px}.lrc-mode{background:#b6dbc4;color:#153b2c;border-radius:999px;font-weight:750;font-size:clamp(16px,4.3vw,19px);line-height:1.3;padding:3px 8px}.lrc-rule{height:1px;background:#52718e;margin:8px 0}.lrc-speed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:center}.lrc-speed-grid small{display:block;font-size:clamp(16px,4.3vw,19px);line-height:1.3;font-weight:450;color:#b9c8db;margin-bottom:7px}.lrc-speed-grid strong{display:flex;align-items:center;justify-content:center;min-width:0;height:48px;white-space:nowrap;background:#061a33;border:1.5px solid #516c95;border-radius:11px;padding:8px 3px;font-size:clamp(19px,5vw,26px);line-height:1.15;color:#fff;font-weight:400;font-variant-numeric:tabular-nums}.lrc-ktas{font-size:clamp(16px,4.3vw,19px);line-height:1.3;color:#b9c8db;margin:8px 0 5px;font-variant-numeric:tabular-nums}.lrc-preview #lrcStatus{color:#b5cadd;font-size:12px;line-height:1.4;margin:5px 0 0}.lrc-preview #lrcStatus:empty{display:none}
+/* v6.27 — approved presentation-only changes */
+.ff-ai-note{background:#061a33}
+.model-scope{color:#fff}
+.minimum-highlight .minimum-detail{font-size:21px;line-height:1.3;font-weight:650;margin-top:0}
+.ff-ai-text{display:inline}
+.ff-ai-note.ff-flash .ff-ai-text{animation:ff-note-flash .65s ease-in-out 3}
+@keyframes ff-note-flash{0%,100%{opacity:1;color:#ffd75e;text-shadow:none}35%{opacity:.18;color:#ffd75e;text-shadow:none}65%{opacity:1;color:#fff4bd;text-shadow:0 0 7px rgba(255,215,94,.85)}}
+@media(prefers-reduced-motion:reduce){.ff-ai-note.ff-flash .ff-ai-text{animation:none}}
+
+.minimum-highlight .minimum-parenthetical{display:block;font-size:17px;line-height:1.35;font-weight:500;margin-top:2px;color:inherit}
+
+/* v6.27: compact tracking, fixed three title lines and one parenthetical line. */
+.minimum-highlight .minimum-title,.minimum-highlight .minimum-line{display:block;white-space:nowrap;letter-spacing:-.55px;word-spacing:3px}
+.minimum-highlight .minimum-parenthetical{white-space:nowrap;letter-spacing:-.45px;word-spacing:2px}
+@media(max-width:360px){
+ .minimum-highlight .minimum-title,.minimum-highlight .minimum-line{letter-spacing:-1.1px;word-spacing:3px}
+ .minimum-highlight .minimum-parenthetical{letter-spacing:-1.15px;word-spacing:2px}
+}
+@media(max-width:340px){
+ .minimum-highlight .minimum-title,.minimum-highlight .minimum-line{letter-spacing:-1.3px;word-spacing:2px}
+ .minimum-highlight .minimum-parenthetical{letter-spacing:-1.5px;word-spacing:1.5px}
+}
+
+/* v6.27: compact four-line A/I reminder; compensate tracking on spaces. */
+.ff-ai-text{display:block}
+.ff-ai-line{display:block;white-space:nowrap;letter-spacing:-.55px;word-spacing:.55px}
+.ff-ai-white{color:#fff}
+@media(max-width:360px){.ff-ai-line{letter-spacing:-1.15px;word-spacing:1.15px}}
+@media(max-width:340px){.ff-ai-line{letter-spacing:-1.6px;word-spacing:1.6px}}
+
+/* v6.27: offline vertical profile, identical disclosure control to detailed results */
+.profile-content{padding:10px 8px 14px;min-width:0}
+.profile-chart{width:100%;height:auto;display:block;background:#101927;border-radius:16px;margin:0}
+.profile-caption{font-size:13px;line-height:1.45;color:#b9c8db;margin:7px 4px}
+.profile-segments{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.profile-segment{min-width:0;border:1px solid #496381;border-radius:10px;padding:8px;font-size:13px;line-height:1.45;color:#eaf0f9}
+.profile-segment b{display:block;margin-bottom:4px}
+.profile-content .profile-warning{color:#ff7777;font-weight:650}
+.profile-green{color:#72e0b5}.profile-yellow{color:#ffd75e}
+</style></head><body><header><details class="version-details title-details"><summary><h1>Holding Time Calculator</h1></summary><div class="version-info"><div class="about-title">Holding Time Calculator</div><div class="about-version">Offline v6.29 · 2026</div><div class="about-label">Разработчик</div><div class="about-author">Журавлёв Д.Ю.</div><div class="about-close">Для закрытия нажмите на заголовок ещё раз.</div></div></details><div class="tag">Challenger 850 / CL600-2B19<div>Offline · v6.29 ·</div></div></header><section class="panel"><h2>Параметры ожидания</h2><div class="fields"><label>Holding FL (100–360)<select id="fl"><option value="100">FL100</option><option value="110">FL110</option><option value="120">FL120</option><option value="130">FL130</option><option value="140">FL140</option><option value="150">FL150</option><option value="160">FL160</option><option value="170">FL170</option><option value="180">FL180</option><option value="190">FL190</option><option value="200">FL200</option><option value="210">FL210</option><option value="220">FL220</option><option value="230">FL230</option><option value="240">FL240</option><option value="250">FL250</option><option value="260">FL260</option><option value="270">FL270</option><option value="280" selected>FL280</option><option value="290">FL290</option><option value="300">FL300</option><option value="310">FL310</option><option value="320">FL320</option><option value="330">FL330</option><option value="340">FL340</option><option value="350">FL350</option><option value="360">FL360</option></select></label><label>Aircraft Mass, kg (до 23 000)<input id="mass" type="number" min="0" max="23000" placeholder="22000"></label><label>Δ ISA, °C (−10…+20)<input id="isa" type="number" min="-10" max="20" step="any" placeholder="0"></label><div class="lrc-preview" aria-live="polite"><div class="lrc-title">Recommended Speed</div><div class="lrc-mode">Long Range Cruise</div><div class="lrc-rule"></div><div class="lrc-speed-grid"><div><small>Mach</small><strong id="lrcMach">M —</strong></div><div><small>KIAS</small><strong id="lrcKias">— kt</strong></div></div><div class="lrc-ktas">KTAS: <span id="lrcKtas">— kt</span></div><p id="lrcStatus" class="note">Введите FL, массу и Δ ISA.</p></div><label>Fuel On Board, kg<input id="fuel" type="number" min="0" placeholder="Fuel on board"></label><label>Actual FF, kg/h<input id="flow" type="number" min="1" placeholder="Both engines" aria-describedby="ff-ai-note"></label><div id="ff-ai-note" class="ff-ai-note"><span class="ff-ai-text"><span class="ff-ai-line">При включении или</span> <span class="ff-ai-line">выключении A/I System введи</span> <span class="ff-ai-line">новое фактическое значение FF</span> <span class="ff-ai-line ff-ai-white">(суммарно по двум двигателям).</span></span></div><label>Descent Speed Schedule<select id="descentMode" style="width:100%;padding:12px;border-radius:10px;font:inherit"><option value="normal" selected>Normal — M0.74 / 290/250 KIAS</option><option value="long">Long Range — M0.70 / 250 KIAS</option><option value="high">High Speed — M0.77 / 320/250 KIAS</option></select></label></div></section><section class="panel"><h2>Параметры ухода<br>на запасной аэродром</h2><div class="fields"><label>ALTN Distance, NM<input id="dist" type="number" min="0" placeholder="Расстояние"></label><label>Headwind / Tailwind, kt (− / +)<input id="wind" type="number" placeholder="0" min="-100" max="100"></label></div><div class="fields"><label>ALTN Holding Time, min<input id="reserveMinutes" type="number" min="1" value="30"></label><label>ALTN Holding Altitude, ft<input id="reserveAltitude" type="number" value="1500" readonly aria-label="Фиксированная высота ожидания 1500 ft"></label><label>Approach Time, min<input id="appTime" type="number" min="4" max="120" step="1" value="5"></label><label>Fuel at MAPt, kg<input id="landingFuel" type="number" min="0" step="1" value="404"></label></div><details class="compact-details explanation-details"><summary>Пояснение</summary><div class="details-content"><p class="note">По умолчанию установлено 404 кг: 202 кг × 2 крыльевых бака. Источник: AFM CL600-2B16, раздел 02-05-7, где указано не менее 202 кг (450 lb) в каждом крыльевом баке для ухода на второй круг при оговорённых условиях. Это требование относится к уходу на второй круг, а не к обязательному остатку после посадки. Поэтому 404 кг здесь являются изменяемым планировочным запасом, выбранным пользователем сверх резерва на запасном.</p></div></details></section><section class="panel"><button id="run" type="button" style="width:100%;font-size:19px;padding:17px;margin-bottom:7px">РАССЧИТАТЬ</button><p class="note" style="margin:4px 0 0">После изменения исходных данных нажмите «РАССЧИТАТЬ» повторно.</p></section><section class="panel"><h2>Результат</h2><div class="holding-time-title">Время ожидания до начала полета на запасной</div><div class="result" id="time">—:—</div><div id="status" class="muted"></div><div class="stat minimum-highlight"><div class="minimum-copy"><div class="minimum-title">Минимальный остаток</div><div class="minimum-detail"><span class="minimum-line">при котором необходимо</span> <span class="minimum-line">следовать на запасной</span> <span class="minimum-parenthetical">(включает остаток после посадки)</span></div><strong id="minimum">—</strong><div class="model-scope">Оценка по модели A/I OFF на снижении и заходе на посадку.</div></div></div><details class="compact-details profile-details" id="profileDetails"><summary>Вертикальный профиль</summary><div class="details-content profile-content" id="profileContent"><p class="note">Введите параметры и нажмите «РАССЧИТАТЬ».</p></div></details><details class="compact-details result-details"><summary>Подробный расчёт</summary><div class="details-content"><div class="stat"><span>Cruise Distance to TOD</span><strong id="cruiseDistance">—</strong></div><div class="stat"><span>Cruise Fuel to TOD</span><strong id="cruiseFuelOut">—</strong></div><div class="stat"><span>Descent + Approach Fuel</span><strong id="alternateOut">—</strong></div><div class="stat"><span>Landing Weight</span><strong id="arrivalMass">—</strong></div><div class="stat"><span>ALTN Holding Fuel (1500 ft)</span><strong id="reserveOut">—</strong></div><div class="stat"><span>Required Fuel at MAPt</span><strong id="landingBuffer">404 kg</strong></div></div></details></section><section class="panel"><details class="compact-details"><summary>Расчетные данные и допущения</summary><div class="details-content"><p class="note">Расчёт использует LRC с Δ ISA от −10 до +20°C только для горизонтального участка до TOD; снижение, заход и ожидание на запасном остаются ISA, A/I OFF.</p><p class="note">Расход на текущем эшелоне и до TOD задаётся пилотом (Actual FF); TAS берётся из таблиц LRC с учётом FL, массы в начале ухода и Δ ISA; Actual FF не корректируется температурой. Пустые узлы и экстраполяция запрещены. Снижение выбирается: Long Range M0.70 / 250 KIAS (Fig. 04-10-2), Normal M0.74 / 290/250 KIAS (Fig. 04-10-8), High Speed M0.77 / 320/250 KIAS (Fig. 04-10-15), ISA. Снижение рассчитывается по CSP A-084. Для Normal и High Speed используются опорные FL150, 200, 250, 270, 290, 310, 330, 350, 370 с линейной интерполяцией; за пределами опорных масс экстраполяция запрещена. ALTN Holding FF определяется по табличным данным ISA только для 1500 ft. Автоматические поправки A/I не применяются. Actual FF — измеренный суммарный расход обоих двигателей в текущей конфигурации; при изменении A/I введи новое фактическое значение и повтори расчёт. На снижении, заходе и ожидании на запасном используются исходные таблицы A/I OFF. Ввод Actual FF не компенсирует расход A/I на этих этапах. При ожидаемом использовании A/I на них результат не предназначен для принятия решения об уходе; проверь топливо по утверждённой документации.</p><p class="note">Масса последовательно уменьшается по расходу до TOD, на снижении, в ожидании на запасном и на заходе.</p></div></details><details class="compact-details"><summary>Ограничения при использовании</summary><div class="details-content"><p class="note">Использовать только как вспомогательный инструмент. Эксплуатационная валидация не завершена; проверяй расчёт по утверждённой документации.</p></div></details><button id="reset" type="button">Очистить ввод</button></section><script>
+const KG_PER_LB=0.45359237;
+// Tolerance only for floating-point roundoff, not an extension of the table range.
+function boundedWeightLb(massKg,minLb,maxLb){
+ if(!Number.isFinite(massKg))return null;
+ const lb=massKg/KG_PER_LB,eps=1e-7;
+ if(lb<minLb-eps||lb>maxLb+eps)return null;
+ return Math.min(maxLb,Math.max(minLb,lb));
+}
+const DEFAULT_LANDING_BUFFER_KG=404; // Planning default, not an AFM landing minimum.
+const ids=['fl','mass','isa','fuel','flow','dist','reserveMinutes','reserveAltitude','appTime','landingFuel'];
+const el=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' kg';
+// CSP A-084, 04-11-32/33, Fig 04-11-8, ISA, VMD, 30° bank, A/I OFF.
+// 1500 ft, fuel flow lb/hr per ENGINE; gross weight in thousands of lb.
+const weights=[32,34,36,38,40,42,44,46,48,50,52,54];
+const ff=[761,793,826,860,893,926,961,997,1035,1072,1110,1150];
+function reserveFlow(mass){
+ const weightLb=boundedWeightLb(mass,32000,54000);if(weightLb===null)return null;
+ const w=weightLb/1000;
+ if(w<32||w>54)return null;
+ for(let i=0;i<weights.length-1;i++){
+  if(w>=weights[i]&&w<=weights[i+1]){
+   const v=ff[i]+(ff[i+1]-ff[i])*(w-weights[i])/(weights[i+1]-weights[i]);
+   return 2*v*0.45359237;
+  }
+ }
+ return null;
+}
+// CSP A-084 transcription: cruise 04-09-163; descent ISA Figure 04-10-2 (printed 04-10-4). Full-row audit pending.
+// Each row: FL, columns at gross weight 32/34/36/38/40/42 thousand lb.
+// Cruise cell: [fuel flow lb/hr/engine, KTAS].
+// Descent cell: [minutes, air distance NM, fuel lb].
+const tableW=[32,34,36,38,40,42,44,46,48,50,52,54];
+const cruise={
+100:[[827,249],[858,254],[889,259],[921,264],[951,268],[980,272],[1007,275],[1047,281],[1086,287],[1127,293],[1170,299],[1214,305]],
+110:[[816,252],[847,257],[878,262],[908,266],[942,271],[971,275],[1004,280],[1044,286],[1084,292],[1127,298],[1168,304],[1209,309]],
+120:[[806,254],[837,259],[866,264],[898,269],[930,273],[965,279],[1000,284],[1040,290],[1084,297],[1125,303],[1164,308],[1206,314]],
+130:[[795,257],[825,262],[856,267],[886,271],[919,276],[958,282],[998,289],[1040,295],[1081,302],[1121,308],[1161,313],[1199,319]],
+140:[[785,260],[814,264],[843,269],[874,274],[910,279],[953,287],[995,294],[1037,300],[1077,307],[1117,313],[1153,318],[1190,322]],
+410:[[739,390],[791,400],[840,408],[895,417],[955,429],null],
+390:[[716,372],[769,384],[819,394],[869,402],[918,409],[977,419],[1038,430]],
+370:[[698,356],[741,365],[795,377],[846,387],[897,396],[943,403],[991,408],[1047,416],[1113,429],[1176,439]],
+350:[[700,349],[734,354],[776,361],[819,369],[873,380],[925,389],[976,398],[1024,405],[1069,409],[1120,415],[1188,426],[1246,435]],
+330:[[705,341],[743,348],[776,353],[815,359],[857,366],[902,373],[959,384],[1007,392],[1057,399],[1103,405],[1154,411],[1201,416]],
+310:[[707,330],[744,338],[782,345],[822,353],[855,357],[897,363],[938,370],[980,375],[1037,386],[1089,394],[1138,400],[1187,406]],
+290:[[713,322],[747,328],[784,335],[822,342],[863,350],[902,356],[936,360],[976,366],[1021,372],[1064,378],[1115,386],[1170,394]],
+280:[[717,317],[751,324],[785,330],[822,337],[862,344],[904,352],[944,358],[980,362],[1020,368],[1060,373],[1102,378],[1156,386]],
+270:[[721,313],[753,319],[787,326],[821,332],[861,338],[904,346],[948,354],[988,360],[1023,364],[1060,368],[1101,374],[1143,379]],
+260:[[725,309],[758,315],[790,321],[827,327],[863,334],[902,340],[947,348],[989,355],[1027,361],[1065,365],[1105,370],[1145,375]],
+250:[[728,304],[761,311],[794,317],[830,323],[866,329],[904,336],[946,343],[988,350],[1029,356],[1068,361],[1107,366],[1146,371]],
+240:[[733,300],[766,306],[799,312],[835,319],[872,325],[908,331],[947,338],[990,345],[1030,351],[1071,357],[1112,363],[1151,367]],
+230:[[736,295],[771,302],[806,309],[840,314],[876,321],[914,327],[952,333],[991,339],[1032,346],[1072,352],[1114,358],[1156,364]],
+220:[[739,290],[776,298],[810,304],[846,311],[881,316],[917,322],[956,329],[996,335],[1034,341],[1073,347],[1114,352],[1156,358]],
+210:[[740,285],[779,293],[815,300],[851,307],[886,313],[923,318],[959,324],[999,331],[1038,337],[1075,342],[1115,348],[1157,354]],
+200:[[740,279],[781,288],[820,296],[856,302],[891,309],[927,314],[963,320],[1001,326],[1042,332],[1080,338],[1120,344],[1158,349]],
+190:[[746,275],[783,283],[821,290],[858,297],[896,304],[933,310],[969,316],[1007,322],[1047,328],[1085,333],[1125,339],[1163,344]],
+180:[[751,272],[787,278],[822,285],[862,292],[899,299],[940,306],[978,312],[1014,318],[1053,324],[1090,329],[1130,335],[1167,340]],
+170:[[757,268],[791,274],[825,280],[861,286],[903,294],[944,301],[983,308],[1022,314],[1059,319],[1098,325],[1135,330],[1173,335]],
+150:[[772,262],[802,267],[832,271],[865,277],[901,282],[948,291],[993,299],[1034,306],[1072,312],[1109,317],[1146,322],[1182,327]],
+160:[[765,265],[796,270],[828,275],[863,281],[903,288],[948,297],[989,304],[1029,310],[1065,315],[1104,321],[1139,326],[1176,331]]
+};
+const descent={
+100:[[4.1,18.5,53],[4.3,19.5,56],[4.5,20.4,59],[4.7,21.3,61],[4.9,22.1,63],[5.1,22.9,66],[5.2,23.6,68],[5.4,24.3,70],[5.5,24.9,71],[5.6,25.5,73],[5.8,26,75],[5.9,26.5,76]],
+410:[[19.0,108.3,249],[19.4,110.2,250],[20.1,113.9,257],[20.7,117.4,266],[21.3,120.5,273],[21.9,123.3,280]],
+390:[[17.4,97.6,222],[18.1,101.7,231],[18.9,105.6,240],[19.5,109.2,249],[20.1,112.4,256],[20.7,115.4,263]],
+370:[[16.2,89.8,205],[17.0,94.0,215],[17.7,97.9,224],[18.4,101.4,232],[19.0,104.7,240],[19.5,107.6,247],[20.0,110.3,253],[20.5,112.8,259],[20.9,114.9,264],[21.2,116.8,269],[21.6,118.5,273],[21.8,119.9,276]],
+350:[[15.2,83.3,192],[16.0,87.3,201],[16.7,91.0,210],[17.3,94.5,218],[17.9,97.6,225],[18.5,100.6,232],[19.0,103.3,238],[19.4,105.7,244],[19.8,107.9,249],[20.2,109.9,254],[20.5,111.6,258],[20.8,113.1,262]],
+330:[[14.4,77.8,181],[15.2,81.7,190],[15.8,85.2,198],[16.4,88.5,206],[17.0,91.6,213],[17.5,94.4,219],[18.0,97.0,226],[18.5,99.4,231],[18.9,101.6,236],[19.3,103.5,241],[19.6,105.3,245],[19.9,106.8,249]],
+310:[[13.6,72.1,169],[14.3,75.7,178],[14.9,79.1,186],[15.5,82.2,193],[16.0,85.0,200],[16.5,87.7,206],[17.0,90.2,212],[17.5,92.5,217],[17.9,94.5,222],[18.2,96.4,227],[18.5,98.1,231],[18.8,99.6,235]],
+290:[[12.7,66.2,158],[13.3,69.5,166],[13.9,72.7,173],[14.5,75.6,180],[15.0,78.2,187],[15.5,80.7,193],[15.9,83.1,198],[16.3,85.2,203],[16.7,87.1,208],[17.1,88.9,212],[17.4,90.5,216],[17.7,91.9,220]],
+270:[[11.8,60.7,147],[12.4,63.8,155],[13.0,66.7,162],[13.5,69.3,168],[14.0,71.8,175],[14.4,74.2,180],[14.9,76.3,186],[15.3,78.3,190],[15.6,80.1,195],[15.9,81.8,199],[16.2,83.3,203],[16.5,84.6,206]],
+250:[[10.9,55.3,137],[11.5,58.2,144],[12.0,60.9,151],[12.5,63.3,157],[13.0,65.6,163],[13.4,67.8,168],[13.8,69.8,173],[14.2,71.6,178],[14.5,73.3,182],[14.8,74.9,186],[15.1,76.3,189],[15.3,77.5,192]],
+200:[[8.7,42.5,111],[9.2,44.7,117],[9.6,46.8,122],[10.0,48.7,127],[10.4,50.5,132],[10.7,52.2,136],[11.1,53.8,141],[11.4,55.3,144],[11.6,56.6,148],[11.9,57.9,151],[12.1,59.0,154],[12.3,60.0,157]],
+150:[[6.4,30.2,82],[6.8,31.8,86],[7.1,33.3,91],[7.4,34.7,94],[7.7,36.0,98],[7.9,37.2,101],[8.2,38.3,104],[8.4,39.4,107],[8.6,40.4,110],[8.8,41.3,113],[9.0,42.2,115],[9.2,42.9,117]]
+};
+// CSP A-084 Figures 04-10-8 (Normal) and 04-10-15 (High Speed), ISA, sheets 1/2.
+// Independently transcribed from manufacturer PDF; values [time min, air distance NAM, total fuel lb].
+const descentModes={"normal":{"100":[[4.1,18.5,53],[4.3,19.5,56],[4.5,20.4,59],[4.7,21.3,61],[4.9,22.1,63],[5.1,22.9,66],[5.2,23.6,68],[5.4,24.3,70],[5.5,24.9,71],[5.7,25.5,73],[5.8,26,75],[5.9,26.5,76]],"150":[[6.1,29.4,77.0],[6.4,31.1,82.0],[6.7,32.7,86.0],[7.0,34.2,90.0],[7.3,35.6,94.0],[7.6,37.0,97.0],[7.8,38.3,100.0],[8.1,39.5,103.0],[8.3,40.6,106.0],[8.5,41.7,109.0],[8.7,42.7,112.0],[8.9,43.6,114.0]],"200":[[7.6,38.8,97.0],[8.0,41.0,102.0],[8.4,43.2,108.0],[8.8,45.2,113.0],[9.2,47.2,117.0],[9.5,49.0,122.0],[9.9,50.8,126.0],[10.2,52.4,130.0],[10.5,54.0,134.0],[10.7,55.4,138.0],[11.0,56.8,141.0],[11.2,58.0,144.0]],"250":[[9.0,48.6,115.0],[9.5,51.4,121.0],[10.0,54.0,127.0],[10.5,56.6,133.0],[10.9,59.1,139.0],[11.4,61.4,145.0],[11.8,63.6,150.0],[12.2,65.7,154.0],[12.5,67.6,159.0],[12.8,69.5,163.0],[13.2,71.2,167.0],[13.4,72.8,171.0]],"270":[[9.6,52.6,121.0],[10.1,55.6,128.0],[10.7,58.5,135.0],[11.2,61.3,141.0],[11.6,63.9,147.0],[12.1,66.4,153.0],[12.5,68.8,158.0],[12.9,71.1,164.0],[13.3,73.2,168.0],[13.7,75.2,173.0],[14.0,77.0,177.0],[14.3,78.8,181.0]],"290":[[10.1,56.3,128.0],[10.7,59.5,135.0],[11.2,62.6,142.0],[11.8,65.6,148.0],[12.3,68.4,155.0],[12.7,71.1,161.0],[13.2,73.6,166.0],[13.6,76.0,172.0],[14.0,78.3,177.0],[14.4,80.4,182.0],[14.7,82.4,186.0],[15.0,84.2,190.0]],"310":[[10.6,59.7,134.0],[11.2,63.1,141.0],[11.7,66.3,149.0],[12.3,69.5,155.0],[12.8,72.5,162.0],[13.3,75.3,168.0],[13.8,78.0,174.0],[14.2,80.5,180.0],[14.6,82.9,185.0],[15.0,85.1,190.0],[15.4,87.2,194.0],[15.7,89.1,199.0]],"330":[[11.4,65.3,149.0],[11.8,67.4,150.0],[12.3,70.7,157.0],[12.9,74.0,164.0],[13.5,77.1,171.0],[14.0,80.1,177.0],[14.5,82.9,183.0],[14.9,85.5,189.0],[15.3,88.0,195.0],[15.7,90.3,200.0],[16.1,92.5,204.0],[16.5,94.5,209.0]],"350":[[13.5,80.5,208.0],[13.5,79.6,194.0],[13.5,78.8,181.0],[13.7,79.4,176.0],[14.2,82.3,181.0],[14.7,85.4,188.0],[15.2,88.4,194.0],[15.7,91.1,200.0],[16.1,93.7,206.0],[16.5,96.0,211.0],[16.9,98.2,216.0],[17.3,100.3,220.0]],"370":[[15.5,94.6,257.0],[15.5,93.7,243.0],[15.5,92.9,230.0],[15.5,92.1,218.0],[15.5,91.4,207.0],[15.7,92.0,202.0],[16.1,94.6,207.0],[16.6,97.4,213.0],[17.0,100.0,218.0],[17.4,102.4,224.0],[17.8,104.6,228.0],[18.2,106.6,233.0]]},"high":{"100":[[4.1,18.4,53],[4.3,19.4,56],[4.5,20.4,58],[4.7,21.3,61],[4.9,22.1,63],[5.1,22.9,66],[5.2,23.6,68],[5.4,24.3,70],[5.5,24.9,71],[5.6,25.5,73],[5.8,26,75],[5.9,26.5,76]],"150":[[5.9,29.4,76.0],[6.3,31.0,80.0],[6.6,32.7,84.0],[6.9,34.2,88.0],[7.2,35.7,92.0],[7.4,37.1,95.0],[7.7,38.4,99.0],[8.0,39.7,102.0],[8.2,40.9,105.0],[8.4,42.0,108.0],[8.6,43.1,110.0],[8.8,44.1,113.0]],"200":[[7.1,37.2,91.0],[7.5,39.3,96.0],[7.9,41.4,101.0],[8.2,43.4,106.0],[8.6,45.4,110.0],[8.9,47.2,115.0],[9.3,49.0,119.0],[9.6,50.7,123.0],[9.9,52.3,127.0],[10.1,53.8,130.0],[10.4,55.3,134.0],[10.7,56.6,137.0]],"250":[[8.2,45.2,105.0],[8.6,47.9,111.0],[9.1,50.4,117.0],[9.5,52.9,122.0],[10.0,55.3,127.0],[10.4,57.6,133.0],[10.7,59.8,138.0],[11.1,62.0,142.0],[11.5,64.0,147.0],[11.8,65.9,151.0],[12.1,67.7,155.0],[12.4,69.4,159.0]],"270":[[8.5,47.9,109.0],[9.0,50.7,115.0],[9.5,53.4,121.0],[9.9,56.1,127.0],[10.4,58.6,133.0],[10.8,61.1,138.0],[11.2,63.4,143.0],[11.6,65.7,148.0],[12.0,67.8,153.0],[12.3,69.9,157.0],[12.6,71.8,161.0],[12.9,73.6,165.0]],"290":[[8.9,50.5,113.0],[9.4,53.5,120.0],[9.9,56.4,126.0],[10.4,59.2,132.0],[10.8,61.9,138.0],[11.3,64.5,144.0],[11.7,66.9,149.0],[12.1,69.3,154.0],[12.5,71.6,159.0],[12.8,73.7,164.0],[13.2,75.8,168.0],[13.5,77.7,172.0]],"310":[[9.3,53.6,118.0],[9.8,56.7,125.0],[10.3,59.8,132.0],[10.8,62.7,138.0],[11.3,65.5,144.0],[11.8,68.3,150.0],[12.2,70.9,156.0],[12.6,73.4,161.0],[13.0,75.7,166.0],[13.4,78.0,171.0],[13.7,80.1,175.0],[14.1,82.2,180.0]],"330":[[11.3,69.0,187.0],[11.3,68.1,172.0],[11.3,67.3,158.0],[11.4,67.2,148.0],[11.9,69.7,152.0],[12.3,72.6,158.0],[12.8,75.3,164.0],[13.2,77.9,169.0],[13.6,80.4,175.0],[14.0,82.8,180.0],[14.4,85.0,184.0],[14.7,87.1,189.0]],"350":[[13.5,85.0,254.0],[13.5,84.1,239.0],[13.5,83.3,224.0],[13.5,82.5,211.0],[13.5,81.8,198.0],[13.5,81.1,186.0],[13.5,80.7,176.0],[13.9,83.0,179.0],[14.3,85.6,184.0],[14.7,88.0,189.0],[15.1,90.3,194.0],[15.5,92.5,199.0]],"370":[[15.5,99.6,308.0],[15.5,98.8,293.0],[15.5,97.9,279.0],[15.5,97.2,266.0],[15.5,96.5,253.0],[15.5,95.8,242.0],[15.5,95.2,231.0],[15.5,94.6,220.0],[15.5,94.0,209.0],[15.6,94.3,203.0],[15.9,96.3,206.0],[16.3,98.5,210.0]]}};
+// LRC speeds [Mach, KIAS, KTAS] — CSP A-084 Fig. 04-09-54..59, independently audited CSV.
+const LRC_SPEEDS={"0":{"100":[[0.39,215,249],[0.398,220,254],[0.406,224,259],[0.414,228,264],[0.42,232,268],[0.426,235,272],[0.431,238,275],[0.44,243,281],[0.449,248,287],[0.458,253,293],[0.468,259,299],[0.478,264,305]],"110":[[0.396,214,252],[0.404,219,257],[0.411,223,262],[0.418,227,266],[0.427,231,271],[0.432,234,275],[0.44,238,280],[0.449,244,286],[0.458,249,292],[0.468,254,298],[0.478,259,304],[0.487,264,309]],"120":[[0.401,213,254],[0.409,217,259],[0.416,221,264],[0.424,226,269],[0.432,230,273],[0.44,234,279],[0.448,238,284],[0.458,244,290],[0.468,249,297],[0.478,255,303],[0.487,259,308],[0.496,265,314]],"130":[[0.407,212,257],[0.415,216,262],[0.422,220,267],[0.43,224,271],[0.437,228,276],[0.447,234,282],[0.457,239,289],[0.468,245,295],[0.478,250,302],[0.488,255,308],[0.497,260,313],[0.505,264,319]],"140":[[0.413,211,260],[0.42,215,264],[0.428,219,269],[0.435,223,274],[0.444,227,279],[0.456,233,287],[0.467,239,294],[0.478,245,300],[0.488,250,307],[0.497,255,313],[0.505,259,318],[0.512,263,322]],"150":[[0.418,210,262],[0.426,214,267],[0.433,217,271],[0.442,222,277],[0.451,226,282],[0.465,234,291],[0.478,240,299],[0.488,246,306],[0.497,250,312],[0.506,255,317],[0.514,259,322],[0.521,263,327]],"160":[[0.425,209,265],[0.433,213,270],[0.441,217,275],[0.451,222,281],[0.462,228,288],[0.476,235,297],[0.486,240,304],[0.497,245,310],[0.505,250,315],[0.514,254,321],[0.522,258,326],[0.53,262,331]],"170":[[0.431,208,268],[0.441,213,274],[0.45,217,280],[0.461,222,286],[0.473,229,294],[0.485,234,301],[0.495,240,308],[0.505,245,314],[0.514,249,319],[0.523,253,325],[0.531,258,330],[0.54,262,335]],"180":[[0.439,207,272],[0.45,213,278],[0.46,218,285],[0.472,223,292],[0.483,229,299],[0.494,234,306],[0.504,239,312],[0.513,244,318],[0.522,248,324],[0.531,252,329],[0.54,257,335],[0.548,261,340]],"190":[[0.446,207,275],[0.459,213,283],[0.47,218,290],[0.481,224,297],[0.493,229,304],[0.503,234,310],[0.512,238,316],[0.522,243,322],[0.531,248,328],[0.541,252,333],[0.55,257,339],[0.558,260,344]],"200":[[0.455,207,279],[0.469,213,288],[0.482,219,296],[0.492,224,302],[0.502,229,309],[0.512,233,314],[0.521,238,320],[0.53,242,326],[0.541,247,332],[0.55,252,338],[0.559,256,344],[0.568,260,349]],"210":[[0.465,207,285],[0.479,213,293],[0.49,219,300],[0.501,224,307],[0.511,228,313],[0.52,233,318],[0.53,237,324],[0.541,242,331],[0.55,247,337],[0.559,250,342],[0.568,255,348],[0.578,259,354]],"220":[[0.476,208,290],[0.488,213,298],[0.499,218,304],[0.51,223,311],[0.519,227,316],[0.529,232,322],[0.54,237,329],[0.55,242,335],[0.559,246,341],[0.569,250,347],[0.578,254,352],[0.588,259,358]],"230":[[0.486,208,295],[0.497,213,302],[0.508,218,309],[0.518,222,314],[0.528,227,321],[0.539,231,327],[0.549,236,333],[0.559,241,339],[0.57,245,346],[0.579,250,352],[0.589,254,358],[0.599,259,364]],"240":[[0.496,208,300],[0.507,213,306],[0.517,217,312],[0.527,222,319],[0.538,226,325],[0.548,231,331],[0.559,235,338],[0.57,240,345],[0.581,245,351],[0.59,249,357],[0.6,254,363],[0.608,257,367]],"250":[[0.506,208,304],[0.516,212,311],[0.526,216,317],[0.537,221,323],[0.547,225,329],[0.557,230,336],[0.569,235,343],[0.581,240,350],[0.592,245,356],[0.601,249,361],[0.608,252,366],[0.616,255,371]],"260":[[0.515,207,309],[0.526,212,315],[0.535,216,321],[0.546,220,327],[0.557,225,334],[0.568,230,340],[0.581,235,348],[0.593,240,355],[0.602,244,361],[0.609,247,365],[0.617,251,370],[0.625,254,375]],"270":[[0.525,207,313],[0.535,211,319],[0.545,215,326],[0.556,220,332],[0.567,224,338],[0.58,230,346],[0.593,235,354],[0.603,239,360],[0.61,242,364],[0.617,245,368],[0.626,249,374],[0.634,253,379]],"280":[[0.534,206,317],[0.545,211,324],[0.555,215,330],[0.567,219,337],[0.579,224,344],[0.591,229,352],[0.602,234,358],[0.61,237,362],[0.618,240,368],[0.627,244,373],[0.636,248,378],[0.65,253,386]],"290":[[0.544,206,322],[0.555,210,328],[0.566,214,335],[0.578,219,342],[0.592,225,350],[0.602,229,356],[0.608,231,360],[0.618,235,366],[0.629,240,372],[0.639,244,378],[0.652,249,386],[0.666,255,394]],"310":[[0.563,204,330],[0.576,209,338],[0.589,214,345],[0.601,218,353],[0.608,221,357],[0.619,226,363],[0.63,230,370],[0.64,233,375],[0.657,240,386],[0.671,246,394],[0.682,250,400],[0.692,254,406]],"330":[[0.586,203,341],[0.599,208,348],[0.607,211,353],[0.617,215,359],[0.629,219,366],[0.642,224,373],[0.661,231,384],[0.674,236,392],[0.687,241,399],[0.696,244,405],[0.707,248,411],[0.715,251,416]],"350":[[0.605,201,349],[0.614,204,354],[0.627,209,361],[0.64,213,369],[0.659,220,380],[0.675,226,389],[0.69,231,398],[0.702,236,405],[0.71,238,409],[0.72,242,415],[0.74,250,426],[0.754,255,435]],"370":[[0.621,197,356],[0.636,202,365],[0.657,209,377],[0.675,215,387],[0.69,221,396],[0.702,225,403],[0.712,228,408],[0.726,233,416],[0.747,241,429],[0.766,247,439],null,null],"390":[[0.648,197,372],[0.669,204,384],[0.686,209,394],[0.701,214,402],[0.713,218,409],[0.731,224,419],[0.75,231,430],null,null,null,null,null],"410":[[0.68,198,390],[0.698,204,400],[0.711,208,408],[0.727,213,417],[0.747,219,429],null,null,null,null,null,null,null]},"5":{"100":[[0.387,214,250],[0.396,219,255],[0.405,223,261],[0.412,227,265],[0.419,231,270],[0.425,234,274],[0.432,239,278],[0.44,243,284],[0.447,247,288],[0.456,252,294],[0.466,258,300],[0.477,264,307]],"110":[[0.393,213,252],[0.402,218,258],[0.41,222,263],[0.418,226,268],[0.424,230,272],[0.431,233,276],[0.44,238,282],[0.448,243,288],[0.457,248,293],[0.466,253,299],[0.476,259,306],[0.486,264,312]],"120":[[0.399,212,255],[0.408,217,261],[0.415,221,266],[0.423,225,271],[0.431,229,275],[0.438,233,280],[0.448,238,287],[0.457,243,292],[0.467,249,298],[0.476,254,305],[0.486,259,311],[0.496,264,317]],"130":[[0.406,211,259],[0.413,215,263],[0.421,219,268],[0.429,224,273],[0.437,228,278],[0.446,233,284],[0.456,238,291],[0.466,244,297],[0.476,249,304],[0.486,254,310],[0.495,259,316],[0.505,264,322]],"140":[[0.412,210,261],[0.419,214,266],[0.426,218,271],[0.434,222,276],[0.444,227,282],[0.455,233,289],[0.465,238,295],[0.477,245,303],[0.486,249,309],[0.496,254,315],[0.504,259,320],[0.512,263,325]],"150":[[0.417,209,264],[0.425,213,269],[0.432,217,273],[0.441,221,279],[0.452,227,286],[0.464,233,293],[0.476,239,301],[0.486,245,308],[0.496,250,314],[0.505,254,319],[0.514,259,325],[0.522,263,330]],"160":[[0.424,209,267],[0.432,213,272],[0.44,217,277],[0.45,221,283],[0.462,228,291],[0.474,234,299],[0.484,239,305],[0.495,244,312],[0.505,249,318],[0.514,254,324],[0.522,258,329],[0.53,262,334]],"170":[[0.431,208,270],[0.439,212,276],[0.449,217,282],[0.46,222,289],[0.473,229,297],[0.484,234,304],[0.495,239,310],[0.504,244,317],[0.513,249,322],[0.522,253,328],[0.53,257,333],[0.54,262,339]],"180":[[0.437,207,273],[0.447,212,280],[0.458,217,286],[0.47,223,294],[0.483,229,302],[0.494,234,309],[0.504,239,315],[0.513,244,321],[0.522,248,327],[0.53,252,332],[0.54,257,337],[0.548,261,343]],"190":[[0.445,206,277],[0.456,212,284],[0.468,217,292],[0.48,223,299],[0.492,229,306],[0.503,234,313],[0.512,238,319],[0.522,243,325],[0.53,247,330],[0.541,252,337],[0.549,256,342],[0.557,260,347]],"200":[[0.453,206,281],[0.466,212,289],[0.479,218,297],[0.491,224,304],[0.501,229,311],[0.512,233,317],[0.522,238,324],[0.53,242,329],[0.541,247,336],[0.549,251,341],[0.558,255,346],[0.566,259,351]],"210":[[0.463,206,286],[0.477,212,295],[0.488,218,301],[0.5,223,309],[0.51,228,315],[0.52,233,322],[0.53,237,328],[0.541,242,334],[0.55,247,340],[0.559,250,345],[0.567,254,351],[0.577,259,357]],"220":[[0.474,207,292],[0.486,212,299],[0.497,217,306],[0.508,223,313],[0.519,227,320],[0.53,232,326],[0.54,237,332],[0.55,241,338],[0.56,246,345],[0.569,250,350],[0.578,254,356],[0.588,259,362]],"230":[[0.484,207,297],[0.495,212,304],[0.506,217,310],[0.517,222,317],[0.529,227,324],[0.539,232,331],[0.549,236,337],[0.559,240,343],[0.57,246,350],[0.58,250,356],[0.59,254,362],[0.599,259,367]],"240":[[0.494,207,302],[0.504,212,308],[0.515,216,314],[0.527,222,322],[0.539,227,329],[0.549,231,335],[0.558,235,341],[0.569,240,348],[0.582,245,355],[0.592,250,361],[0.6,254,367],[0.608,257,371]],"250":[[0.504,207,306],[0.513,211,312],[0.524,216,319],[0.537,221,327],[0.548,226,333],[0.558,230,339],[0.568,235,346],[0.581,240,353],[0.593,246,361],[0.602,249,366],[0.609,252,371],[0.617,256,375]],"260":[[0.513,206,311],[0.523,211,317],[0.535,216,324],[0.547,221,331],[0.558,225,338],[0.568,230,344],[0.58,235,351],[0.592,240,359],[0.603,245,366],[0.611,248,370],[0.618,251,374],[0.625,254,379]],"270":[[0.522,206,315],[0.533,210,322],[0.545,215,329],[0.556,220,335],[0.567,224,342],[0.58,230,350],[0.592,235,357],[0.602,239,363],[0.611,242,368],[0.619,246,373],[0.627,249,378],[0.635,253,383]],"280":[[0.531,205,319],[0.543,210,326],[0.555,214,333],[0.567,219,340],[0.579,224,348],[0.592,230,356],[0.602,234,362],[0.611,237,367],[0.619,241,372],[0.628,245,377],[0.637,248,383],[0.648,253,389]],"290":[[0.54,204,323],[0.553,209,331],[0.565,214,338],[0.579,219,346],[0.591,224,354],[0.602,229,360],[0.61,232,365],[0.619,236,370],[0.629,240,376],[0.64,244,383],[0.651,249,390],[0.665,254,398]],"310":[[0.558,202,331],[0.575,208,341],[0.589,214,349],[0.601,218,357],[0.609,222,361],[0.62,226,368],[0.63,230,374],[0.642,234,381],[0.657,240,390],[0.669,245,397],[0.681,250,404],[0.692,254,410]],"330":[[0.582,202,343],[0.597,207,351],[0.608,211,357],[0.617,215,363],[0.63,220,371],[0.643,224,378],[0.66,231,388],[0.674,236,397],[0.686,241,403],[0.697,245,410],[0.708,249,417],[0.716,252,421]],"350":[[0.603,200,351],[0.613,204,357],[0.627,208,365],[0.641,214,374],[0.659,220,384],[0.675,226,394],[0.689,231,402],[0.701,235,409],[0.712,239,415],[0.721,243,421],[0.736,248,429],null],"370":[[0.622,197,361],[0.637,202,369],[0.656,209,381],[0.673,215,390],[0.69,221,400],[0.701,225,407],[0.714,229,414],[0.726,233,421],[0.744,240,432],null,null,null],"390":[[0.648,197,376],[0.668,203,388],[0.686,209,398],[0.702,215,407],[0.713,218,414],[0.726,223,421],null,null,null,null,null,null],"410":[[0.678,197,393],[0.701,204,406],[0.71,207,412],[0.724,212,420],null,null,null,null,null,null,null,null]},"10":{"100":[[0.386,213,251],[0.395,218,257],[0.403,223,262],[0.41,226,267],[0.418,231,272],[0.425,234,276],[0.431,238,280],[0.437,242,284],[0.445,246,290],[0.456,252,296],[0.467,258,303],[0.477,264,310]],"110":[[0.392,212,254],[0.401,217,260],[0.409,222,265],[0.416,225,270],[0.423,229,274],[0.431,233,279],[0.439,238,284],[0.446,242,289],[0.455,247,295],[0.466,253,302],[0.477,259,309],[0.486,264,315]],"120":[[0.398,211,257],[0.406,216,262],[0.415,220,268],[0.422,224,272],[0.43,228,277],[0.438,233,283],[0.446,237,288],[0.456,243,294],[0.465,248,300],[0.477,254,308],[0.486,259,314],[0.495,264,319]],"130":[[0.404,210,260],[0.412,215,265],[0.42,219,270],[0.428,223,275],[0.436,227,280],[0.445,232,286],[0.456,238,293],[0.465,243,299],[0.476,249,306],[0.486,254,312],[0.495,259,319],[0.504,264,324]],"140":[[0.41,210,263],[0.418,214,268],[0.425,218,273],[0.434,222,278],[0.443,227,284],[0.454,232,291],[0.465,238,298],[0.476,244,305],[0.485,249,311],[0.496,254,318],[0.504,259,323],[0.512,263,328]],"150":[[0.416,209,266],[0.423,212,270],[0.431,216,275],[0.441,221,281],[0.451,226,288],[0.463,232,295],[0.476,239,304],[0.486,244,310],[0.495,249,316],[0.504,254,322],[0.513,258,327],[0.521,262,332]],"160":[[0.423,208,269],[0.43,211,273],[0.439,216,279],[0.45,221,286],[0.461,227,293],[0.473,233,301],[0.484,239,308],[0.495,244,315],[0.504,249,321],[0.513,253,326],[0.521,258,332],[0.529,262,337]],"170":[[0.429,207,272],[0.437,211,277],[0.448,216,284],[0.46,222,291],[0.472,228,299],[0.483,234,306],[0.494,239,313],[0.504,244,319],[0.512,248,325],[0.522,253,331],[0.53,257,336],[0.54,262,342]],"180":[[0.435,206,275],[0.446,211,281],[0.458,217,289],[0.47,223,297],[0.482,228,304],[0.493,234,311],[0.503,239,317],[0.512,243,323],[0.521,247,329],[0.53,252,335],[0.54,257,341],[0.549,261,346]],"190":[[0.443,205,279],[0.455,211,286],[0.468,217,295],[0.481,223,302],[0.492,229,309],[0.502,234,316],[0.511,238,321],[0.521,242,327],[0.53,247,333],[0.541,252,340],[0.549,256,346],[0.559,261,351]],"200":[[0.451,205,282],[0.465,211,291],[0.48,218,301],[0.491,224,308],[0.502,229,315],[0.511,233,320],[0.519,237,325],[0.529,242,331],[0.54,247,338],[0.549,251,344],[0.559,256,350],[0.569,260,356]],"210":[[0.461,206,288],[0.476,212,297],[0.489,218,305],[0.5,223,312],[0.51,228,318],[0.52,232,324],[0.529,236,330],[0.54,242,337],[0.55,246,343],[0.56,251,349],[0.569,255,355],[0.579,260,362]],"220":[[0.472,206,294],[0.485,212,302],[0.498,218,310],[0.508,223,316],[0.519,227,322],[0.528,232,329],[0.539,236,335],[0.549,241,342],[0.559,246,348],[0.57,251,354],[0.58,255,361],[0.59,260,367]],"230":[[0.482,206,299],[0.495,212,307],[0.506,217,314],[0.517,222,320],[0.527,226,327],[0.538,231,333],[0.549,236,340],[0.56,241,347],[0.57,245,353],[0.581,250,360],[0.591,255,366],[0.6,259,372]],"240":[[0.492,206,304],[0.505,212,311],[0.515,216,318],[0.526,221,324],[0.537,226,332],[0.548,231,338],[0.559,235,345],[0.57,240,352],[0.581,245,359],[0.592,250,365],[0.601,254,371],[0.608,257,375]],"250":[[0.502,206,309],[0.514,211,316],[0.524,216,322],[0.535,220,329],[0.547,225,336],[0.558,230,343],[0.57,235,350],[0.581,240,357],[0.594,246,365],[0.604,250,371],[0.61,253,375],[0.616,255,379]],"260":[[0.511,206,313],[0.523,211,320],[0.534,215,327],[0.546,220,334],[0.557,225,341],[0.569,230,348],[0.582,235,356],[0.593,240,363],[0.603,244,369],[0.611,248,374],[0.618,251,378],[0.625,254,383]],"270":[[0.52,205,317],[0.533,210,325],[0.545,215,332],[0.556,220,339],[0.566,224,345],[0.58,230,354],[0.594,236,362],[0.603,239,367],[0.61,242,372],[0.618,246,377],[0.626,249,382],[0.635,253,387]],"280":[[0.529,204,321],[0.543,210,329],[0.554,214,337],[0.566,219,344],[0.58,225,352],[0.592,230,360],[0.604,235,367],[0.612,238,371],[0.62,241,376],[0.627,244,381],[0.637,248,386],[0.648,253,393]],"290":[[0.539,204,326],[0.551,208,333],[0.564,213,341],[0.579,220,350],[0.592,225,358],[0.604,230,365],[0.612,233,370],[0.62,236,375],[0.628,239,380],[0.637,243,385],[0.652,249,394],[0.663,254,401]],"310":[[0.558,202,335],[0.574,208,344],[0.589,214,353],[0.601,219,361],[0.61,222,366],[0.621,226,372],[0.63,230,378],[0.642,234,385],[0.654,239,392],[0.669,245,401],[0.682,250,409],[0.694,255,416]],"330":[[0.583,202,347],[0.597,207,355],[0.608,211,361],[0.618,215,367],[0.629,219,374],[0.642,224,381],[0.659,231,392],[0.672,235,400],[0.688,241,409],[0.699,246,416],[0.708,249,421],[0.714,251,424]],"350":[[0.602,200,355],[0.614,204,362],[0.627,209,370],[0.641,214,378],[0.658,220,388],[0.673,225,397],[0.688,230,405],[0.704,236,415],[0.712,239,420],[0.719,242,424],[0.734,247,433],null],"370":[[0.622,197,365],[0.636,202,373],[0.655,209,384],[0.672,214,394],[0.69,221,405],[0.704,226,413],[0.712,228,418],[0.723,232,424],null,null,null,null],"390":[[0.648,197,380],[0.666,203,391],[0.688,210,404],[0.702,215,412],[0.711,218,417],null,null,null,null,null,null,null],"410":[[0.683,199,401],[0.698,204,410],[0.707,206,415],null,null,null,null,null,null,null,null,null]},"15":{"100":[[0.382,211,251],[0.391,215,256],[0.399,220,262],[0.408,225,268],[0.416,230,273],[0.423,234,278],[0.429,237,282],[0.437,241,287],[0.446,247,293],[0.456,252,299],[0.466,258,305],[0.477,264,313]],"110":[[0.388,210,254],[0.397,215,260],[0.406,220,265],[0.415,225,271],[0.423,229,276],[0.43,233,281],[0.437,237,286],[0.446,242,291],[0.456,247,298],[0.466,253,304],[0.476,259,311],[0.486,264,318]],"120":[[0.395,210,257],[0.404,215,263],[0.412,219,269],[0.42,223,274],[0.429,228,279],[0.436,232,284],[0.445,237,290],[0.455,242,296],[0.466,248,303],[0.476,254,310],[0.486,259,317],[0.496,264,323]],"130":[[0.402,210,261],[0.411,214,267],[0.419,218,272],[0.426,222,277],[0.435,227,282],[0.444,232,288],[0.454,237,294],[0.464,243,301],[0.476,249,309],[0.485,254,315],[0.496,259,322],[0.505,264,328]],"140":[[0.41,209,265],[0.418,214,270],[0.425,217,275],[0.432,221,279],[0.442,226,286],[0.453,232,293],[0.464,238,300],[0.475,243,307],[0.486,249,314],[0.496,254,321],[0.505,259,326],[0.513,264,332]],"150":[[0.417,209,269],[0.424,213,273],[0.431,216,278],[0.438,220,282],[0.449,226,289],[0.462,232,297],[0.474,238,305],[0.485,244,312],[0.495,249,319],[0.505,254,325],[0.513,258,330],[0.522,263,337]],"160":[[0.423,208,271],[0.431,212,276],[0.439,216,282],[0.448,220,287],[0.46,227,295],[0.472,233,303],[0.483,238,310],[0.495,244,318],[0.504,249,324],[0.513,253,329],[0.522,258,335],[0.531,262,341]],"170":[[0.429,207,274],[0.437,211,280],[0.447,216,286],[0.458,221,293],[0.471,227,301],[0.483,233,309],[0.494,239,316],[0.504,244,322],[0.512,248,328],[0.522,253,334],[0.53,257,339],[0.541,262,346]],"180":[[0.435,206,277],[0.446,211,284],[0.456,216,291],[0.469,222,299],[0.481,228,306],[0.493,234,314],[0.503,239,321],[0.512,243,326],[0.522,248,332],[0.53,252,338],[0.541,257,344],[0.55,262,351]],"190":[[0.442,205,281],[0.455,211,289],[0.467,217,296],[0.479,223,304],[0.492,229,312],[0.502,234,319],[0.512,238,325],[0.521,243,331],[0.53,247,337],[0.541,252,343],[0.55,257,349],[0.56,261,356]],"200":[[0.45,204,284],[0.464,211,294],[0.478,217,302],[0.49,223,310],[0.501,229,317],[0.512,233,324],[0.522,238,330],[0.529,242,335],[0.539,246,341],[0.55,251,348],[0.56,256,354],[0.569,261,360]],"210":[[0.46,205,290],[0.475,212,299],[0.487,217,307],[0.499,223,314],[0.51,228,321],[0.52,233,328],[0.53,237,334],[0.54,242,340],[0.549,246,346],[0.56,251,353],[0.57,256,359],[0.58,260,365]],"220":[[0.471,206,296],[0.484,212,304],[0.497,217,312],[0.507,222,319],[0.519,227,326],[0.529,232,332],[0.54,237,339],[0.55,241,345],[0.561,246,352],[0.571,251,359],[0.58,255,364],[0.59,260,370]],"230":[[0.481,206,301],[0.495,212,309],[0.506,217,317],[0.517,222,323],[0.528,227,330],[0.539,231,337],[0.549,236,343],[0.56,241,350],[0.572,246,358],[0.582,251,364],[0.591,255,370],[0.6,259,376]],"240":[[0.492,206,306],[0.504,212,314],[0.515,216,321],[0.526,221,328],[0.537,226,335],[0.549,231,342],[0.559,235,348],[0.572,241,356],[0.584,246,364],[0.593,251,369],[0.602,254,375],[0.608,257,379]],"250":[[0.502,206,311],[0.513,211,319],[0.525,216,326],[0.536,221,332],[0.547,225,339],[0.558,230,346],[0.57,235,354],[0.584,242,363],[0.596,246,370],[0.603,250,374],[0.609,252,378],[0.616,255,382]],"260":[[0.51,205,315],[0.523,211,323],[0.534,215,330],[0.545,220,337],[0.558,225,345],[0.569,230,352],[0.582,236,360],[0.594,241,367],[0.604,245,373],[0.61,247,377],[0.617,251,382],[0.625,254,386]],"270":[[0.52,205,320],[0.532,210,328],[0.545,215,335],[0.556,220,342],[0.57,225,351],[0.583,231,359],[0.594,235,366],[0.604,240,372],[0.61,242,376],[0.618,245,380],[0.625,249,385],[0.634,252,390]],"280":[[0.529,204,324],[0.542,209,332],[0.554,214,340],[0.567,220,348],[0.582,225,357],[0.594,230,364],[0.603,234,370],[0.611,238,375],[0.619,241,380],[0.627,244,385],[0.636,248,390],[0.65,253,398]],"290":[[0.538,203,329],[0.55,208,336],[0.564,214,345],[0.58,220,354],[0.595,226,364],[0.604,230,369],[0.611,232,373],[0.62,236,378],[0.628,239,384],[0.637,243,389],[0.651,249,398],[0.668,255,408]],"310":[[0.558,202,338],[0.573,208,347],[0.589,214,357],[0.602,219,365],[0.611,222,370],[0.62,226,376],[0.628,229,381],[0.638,233,387],[0.657,240,398],[0.672,246,407],[0.684,251,414],[0.691,253,419]],"330":[[0.583,202,350],[0.598,208,359],[0.609,212,366],[0.618,215,371],[0.628,219,377],[0.64,223,385],[0.657,230,395],[0.675,237,406],[0.689,242,414],[0.699,245,420],[0.706,248,424],[0.714,251,429]],"350":[[0.605,201,360],[0.614,204,366],[0.627,209,374],[0.639,213,381],[0.656,219,391],[0.674,226,402],[0.691,231,411],[0.702,236,418],[0.709,238,422],[0.719,242,428],null,null],"370":[[0.622,197,369],[0.635,202,377],[0.652,208,387],[0.674,215,400],[0.691,221,410],[0.701,225,416],[0.71,228,421],null,null,null,null,null],"390":[[0.645,196,383],[0.669,204,397],[0.687,210,408],[0.7,214,415],[0.71,217,421],null,null,null,null,null,null,null],"410":[[0.682,198,405],[0.696,203,413],null,null,null,null,null,null,null,null,null,null]},"20":{"100":[[0.382,210,252],[0.39,215,258],[0.399,220,264],[0.408,225,270],[0.415,229,275],[0.422,233,279],[0.43,237,284],[0.438,242,290],[0.445,246,295],[0.455,252,301],[0.466,258,308],[0.477,264,316]],"110":[[0.388,210,256],[0.396,214,261],[0.405,219,267],[0.414,224,273],[0.421,228,278],[0.428,232,282],[0.437,237,288],[0.446,242,294],[0.455,247,300],[0.465,253,307],[0.476,259,314],[0.487,265,321]],"120":[[0.394,210,259],[0.403,214,265],[0.411,218,270],[0.42,223,276],[0.427,227,281],[0.435,231,286],[0.445,237,293],[0.455,242,299],[0.465,248,306],[0.476,254,313],[0.487,259,320],[0.496,265,326]],"130":[[0.401,209,263],[0.41,214,268],[0.417,217,273],[0.425,222,279],[0.434,226,284],[0.443,231,290],[0.455,237,298],[0.464,243,304],[0.476,249,312],[0.486,254,318],[0.497,260,325],[0.506,265,331]],"140":[[0.408,209,267],[0.416,213,271],[0.423,216,276],[0.431,221,282],[0.441,226,288],[0.451,231,294],[0.463,237,302],[0.476,244,310],[0.486,249,317],[0.497,255,324],[0.506,260,330],[0.515,264,336]],"150":[[0.415,208,270],[0.422,212,274],[0.428,215,278],[0.438,220,285],[0.449,225,292],[0.46,231,299],[0.474,238,308],[0.485,244,316],[0.496,250,323],[0.506,255,329],[0.515,259,335],[0.524,264,341]],"160":[[0.421,207,272],[0.428,211,277],[0.437,215,283],[0.448,220,290],[0.459,226,298],[0.472,233,306],[0.484,239,314],[0.495,244,321],[0.505,250,328],[0.514,254,333],[0.524,259,339],[0.533,263,345]],"170":[[0.427,206,276],[0.435,210,281],[0.445,215,288],[0.458,221,295],[0.47,227,304],[0.483,233,312],[0.494,239,319],[0.504,244,326],[0.514,249,332],[0.524,254,338],[0.533,258,344],[0.542,263,350]],"180":[[0.433,205,279],[0.443,210,285],[0.456,216,293],[0.469,222,302],[0.481,228,309],[0.493,234,317],[0.503,239,323],[0.513,243,330],[0.523,249,337],[0.534,254,343],[0.542,258,349],[0.55,262,354]],"190":[[0.441,204,283],[0.452,210,290],[0.466,216,299],[0.48,223,308],[0.492,229,315],[0.503,234,322],[0.512,238,328],[0.522,243,335],[0.533,248,341],[0.543,253,348],[0.551,257,353],[0.559,261,358]],"200":[[0.448,204,286],[0.462,210,295],[0.477,217,305],[0.491,223,313],[0.502,229,321],[0.512,233,327],[0.52,237,332],[0.531,242,339],[0.543,248,347],[0.553,253,353],[0.56,256,358],[0.569,260,363]],"210":[[0.459,204,292],[0.473,211,301],[0.487,217,310],[0.5,223,318],[0.511,228,325],[0.521,233,331],[0.53,237,337],[0.541,242,344],[0.552,248,351],[0.562,252,357],[0.57,256,362],[0.578,259,368]],"220":[[0.47,205,298],[0.483,211,306],[0.496,217,315],[0.509,223,323],[0.52,228,330],[0.53,232,336],[0.54,237,342],[0.551,242,349],[0.562,247,356],[0.571,251,362],[0.579,255,367],[0.587,259,372]],"230":[[0.48,206,303],[0.493,211,312],[0.506,217,319],[0.518,222,327],[0.529,227,334],[0.539,232,341],[0.55,237,347],[0.561,241,354],[0.572,246,361],[0.581,251,367],[0.589,254,372],[0.598,258,377]],"240":[[0.491,206,309],[0.503,211,317],[0.515,216,324],[0.527,222,332],[0.539,227,339],[0.549,231,346],[0.56,236,352],[0.571,241,359],[0.583,246,367],[0.592,250,373],[0.6,254,377],[0.606,256,381]],"250":[[0.501,206,314],[0.513,211,321],[0.525,216,329],[0.537,221,336],[0.548,226,344],[0.559,231,351],[0.571,236,358],[0.583,241,365],[0.594,246,372],[0.602,249,377],[0.608,252,381],[0.615,255,385]],"260":[[0.51,205,318],[0.522,210,326],[0.534,215,333],[0.547,221,341],[0.559,226,349],[0.571,231,357],[0.583,236,364],[0.593,240,370],[0.603,244,376],[0.609,247,380],[0.616,250,385],[0.625,254,390]],"270":[[0.518,204,322],[0.531,209,330],[0.544,215,338],[0.557,220,346],[0.571,226,355],[0.584,231,363],[0.594,236,370],[0.602,239,375],[0.61,242,380],[0.617,245,384],[0.625,249,389],[0.637,253,396]],"280":[[0.528,204,327],[0.542,209,336],[0.554,214,343],[0.569,220,353],[0.583,226,361],[0.594,230,368],[0.603,234,373],[0.61,237,378],[0.619,241,383],[0.627,244,388],[0.637,248,394],[0.651,254,403]],"290":[[0.539,204,332],[0.551,209,340],[0.566,214,349],[0.581,220,359],[0.594,226,367],[0.603,229,372],[0.61,232,377],[0.619,236,382],[0.628,239,388],[0.639,244,394],[0.654,250,404],[0.666,255,411]],"310":[[0.559,202,342],[0.576,209,353],[0.59,214,361],[0.602,219,368],[0.61,222,373],[0.618,225,378],[0.629,229,385],[0.642,234,393],[0.659,241,403],[0.671,246,411],[0.681,250,417],[0.689,253,422]],"330":[[0.584,202,354],[0.597,208,363],[0.607,211,369],[0.617,215,374],[0.628,219,381],[0.641,224,389],[0.661,231,401],[0.675,236,410],[0.686,241,417],[0.696,244,423],null,null],"350":[[0.603,200,363],[0.614,204,370],[0.625,208,377],[0.638,213,384],[0.658,220,396],[0.676,226,407],[0.687,230,414],[0.698,234,421],null,null,null,null],"370":[[0.622,197,373],[0.634,201,380],[0.654,208,392],[0.675,216,405],[0.688,220,412],[0.7,224,419],null,null,null,null,null,null],"390":[[0.651,198,390],[0.669,204,401],[0.684,209,410],null,null,null,null,null,null,null,null,null],"410":[[0.68,198,407],null,null,null,null,null,null,null,null,null,null,null]},"-10":{"100":[[0.391,216,245],[0.399,220,250],[0.408,225,256],[0.417,230,261],[0.424,234,266],[0.429,237,268],[0.434,240,272],[0.442,244,277],[0.451,249,283],[0.461,255,289],[0.47,260,294],[0.48,266,301]],"110":[[0.397,215,248],[0.405,219,253],[0.413,224,258],[0.422,229,263],[0.429,232,268],[0.435,236,272],[0.442,240,276],[0.451,244,281],[0.46,250,287],[0.471,256,294],[0.481,261,300],[0.489,266,305]],"120":[[0.403,214,250],[0.41,218,255],[0.419,222,260],[0.428,228,266],[0.436,232,271],[0.443,236,275],[0.45,240,280],[0.46,245,286],[0.47,250,292],[0.48,256,299],[0.489,261,304],[0.498,265,309]],"130":[[0.409,213,253],[0.415,217,257],[0.424,221,263],[0.434,226,269],[0.442,231,274],[0.45,235,279],[0.459,240,284],[0.47,245,291],[0.48,251,297],[0.49,256,303],[0.498,261,309],[0.506,265,313]],"140":[[0.414,212,256],[0.421,215,259],[0.43,220,265],[0.439,225,271],[0.449,230,277],[0.459,235,283],[0.47,241,290],[0.479,246,296],[0.489,251,302],[0.499,256,308],[0.507,260,313],[0.514,264,317]],"150":[[0.42,211,258],[0.425,213,261],[0.435,218,267],[0.446,224,274],[0.456,229,280],[0.468,235,288],[0.48,241,295],[0.49,247,301],[0.499,251,306],[0.508,256,312],[0.515,260,317],[0.523,263,321]],"160":[[0.426,210,261],[0.433,213,265],[0.444,218,271],[0.455,224,278],[0.467,230,286],[0.479,236,293],[0.488,241,299],[0.498,246,305],[0.507,250,310],[0.515,255,315],[0.523,259,320],[0.531,263,325]],"170":[[0.432,208,263],[0.441,213,269],[0.453,219,276],[0.465,224,283],[0.477,231,291],[0.487,236,297],[0.498,241,303],[0.507,245,309],[0.515,249,314],[0.524,254,319],[0.532,258,324],[0.54,262,329]],"180":[[0.44,208,267],[0.45,213,273],[0.463,219,281],[0.475,225,288],[0.486,230,295],[0.497,236,302],[0.506,240,307],[0.515,244,312],[0.524,249,318],[0.532,253,323],[0.541,258,329],[0.549,261,333]],"190":[[0.448,208,271],[0.46,213,278],[0.473,220,286],[0.485,225,293],[0.496,231,300],[0.506,235,306],[0.514,239,311],[0.524,244,317],[0.532,248,322],[0.541,252,327],[0.55,257,332],[0.559,261,338]],"200":[[0.456,207,275],[0.47,214,283],[0.484,220,291],[0.495,226,298],[0.506,231,304],[0.515,235,310],[0.524,239,315],[0.532,243,320],[0.542,248,326],[0.551,252,331],[0.559,256,336],[0.568,260,342]],"210":[[0.467,208,280],[0.48,214,288],[0.493,220,296],[0.504,225,302],[0.514,230,308],[0.523,234,314],[0.532,238,319],[0.542,243,325],[0.551,247,330],[0.559,251,335],[0.568,255,340],[0.578,259,346]],"220":[[0.477,208,285],[0.49,214,293],[0.503,220,300],[0.513,225,306],[0.523,229,312],[0.532,233,318],[0.541,237,323],[0.551,242,329],[0.56,246,334],[0.569,250,339],[0.578,254,345],[0.588,259,351]],"230":[[0.487,209,290],[0.5,214,297],[0.512,220,304],[0.522,224,310],[0.532,229,316],[0.542,233,322],[0.55,236,327],[0.56,241,333],[0.57,246,339],[0.58,250,345],[0.589,254,350],[0.598,258,355]],"240":[[0.497,209,294],[0.51,214,302],[0.522,219,309],[0.532,224,315],[0.542,228,321],[0.55,232,326],[0.56,236,331],[0.571,241,338],[0.581,245,344],[0.59,249,349],[0.599,253,354],[0.607,257,359]],"250":[[0.508,209,299],[0.52,214,306],[0.531,219,313],[0.542,223,319],[0.551,227,324],[0.559,231,330],[0.57,235,336],[0.582,240,343],[0.593,245,349],[0.601,249,354],[0.607,252,358],[0.616,255,363]],"260":[[0.517,208,303],[0.529,213,310],[0.54,218,317],[0.551,223,323],[0.561,226,329],[0.571,231,335],[0.582,236,342],[0.592,240,348],[0.602,244,353],[0.609,247,357],[0.616,250,362],[0.624,254,366]],"270":[[0.526,207,307],[0.538,212,314],[0.55,217,321],[0.561,222,328],[0.572,226,334],[0.583,231,341],[0.593,235,347],[0.602,239,352],[0.61,242,356],[0.617,245,360],[0.625,248,365],[0.633,252,370]],"280":[[0.536,207,312],[0.548,212,319],[0.559,216,325],[0.571,221,332],[0.584,226,339],[0.594,230,345],[0.603,234,351],[0.61,237,355],[0.618,240,360],[0.626,244,364],[0.636,248,370],[0.647,252,376]],"290":[[0.547,207,317],[0.557,211,323],[0.569,215,329],[0.583,221,338],[0.595,226,344],[0.604,229,350],[0.611,233,354],[0.618,235,358],[0.627,239,363],[0.637,243,369],[0.652,249,377],[0.664,254,384]],"310":[[0.566,205,324],[0.58,210,333],[0.596,216,342],[0.604,220,347],[0.611,222,351],[0.618,225,355],[0.628,229,360],[0.639,233,366],[0.655,239,376],[0.669,245,384],[0.682,250,391],[0.692,254,397]],"330":[[0.59,205,335],[0.602,209,342],[0.611,212,347],[0.62,216,352],[0.63,220,358],[0.642,224,365],[0.658,230,374],[0.672,235,382],[0.686,240,390],[0.7,246,398],[0.708,249,402],[0.715,252,407]],"350":[[0.608,202,343],[0.617,205,348],[0.63,210,355],[0.642,214,362],[0.659,220,371],[0.674,225,380],[0.689,231,388],[0.703,236,396],[0.71,239,400],[0.72,242,405],[0.736,248,414],[0.757,256,426]],"370":[[0.625,198,350],[0.639,203,358],[0.657,209,368],[0.673,215,377],[0.69,221,386],[0.704,226,395],[0.713,229,399],[0.726,233,407],[0.746,240,418],[0.772,250,432],null,null],"390":[[0.65,197,364],[0.667,203,374],[0.688,210,385],[0.703,215,394],[0.713,218,400],[0.729,224,408],[0.752,231,421],null,null,null,null,null],"410":[[0.68,198,381],[0.701,205,393],[0.711,208,398],[0.726,212,407],[0.755,222,423],null,null,null,null,null,null,null]}};
+const LRC_TEMPS=[-10,0,5,10,15,20];
+const LRC_LEVELS=Object.keys(LRC_SPEEDS[0]).map(Number).sort((a,b)=>a-b);
+const LRC_WEIGHTS=Array.from({length:12},(_,i)=>32000+2000*i);
+function lrcBracket(axis,x){
+ if(!Number.isFinite(x)||x<axis[0]||x>axis.at(-1))return null;
+ for(let i=0;i<axis.length;i++){
+  if(Math.abs(x-axis[i])<1e-9)return [[i,1]];
+  if(x<axis[i]){const f=(x-axis[i-1])/(axis[i]-axis[i-1]);return [[i-1,1-f],[i,f]];}
+ }
+ return null;
+}
+function lrcSpeeds(fl,mass,isa){
+ const w=boundedWeightLb(mass,32000,54000);if(w===null)return null;
+ const wt=lrcBracket(LRC_WEIGHTS,w),ft=lrcBracket(LRC_LEVELS,fl),tt=lrcBracket(LRC_TEMPS,isa);
+ if(!wt||!ft||!tt)return null;
+ const v=[0,0,0];
+ for(const [ti,tw] of tt)for(const [fi,fw] of ft)for(const [wi,ww] of wt){
+  const node=LRC_SPEEDS[LRC_TEMPS[ti]][LRC_LEVELS[fi]][wi];
+  if(!node)return null;
+  for(let k=0;k<3;k++)v[k]+=node[k]*tw*fw*ww;
+ }
+ return v;
+}
+function lrcMassRange(fl,isa){
+ const good=LRC_WEIGHTS.filter(lb=>lrcSpeeds(fl,lb*KG_PER_LB,isa));
+ return good.length?'Табличный диапазон массы для выбранных FL/Δ ISA: '+Math.ceil(good[0]*KG_PER_LB)+'–'+Math.floor(good.at(-1)*KG_PER_LB)+' кг.':'Нет общих табличных узлов для выбранных FL/Δ ISA.';
+}
+function updateLrcSpeeds(){
+ const fl=+el('fl').value,mass=+el('mass').value,isa=+el('isa').value;
+ const v=el('fl').value.trim()&&el('mass').value.trim()&&!el('isa').validity?.badInput&&fl>=100&&fl<=360&&mass>0&&mass<=23000?lrcSpeeds(fl,mass,isa):null;
+ el('lrcMach').textContent=v?'M '+v[0].toFixed(3):'M —';
+ el('lrcKias').textContent=v?Math.round(v[1])+' kt':'— kt';
+ el('lrcKtas').textContent=v?Math.round(v[2])+' kt':'— kt';
+ el('lrcStatus').textContent=v?'':'Введите допустимые FL, массу и Δ ISA. При отсутствии табличных данных скорость не выводится.';
+}
+
+function selectedDescentTable(){const mode=el("descentMode").value;return mode==="long"?descent:descentModes[mode];}
+function interpolateRow(row,w){
+ if(!row||w<32||w>54)return null;
+ for(let j=0;j<tableW.length-1;j++)if(w>=tableW[j]&&w<=tableW[j+1]){
+  if(!row[j]||!row[j+1])return null;
+  const q=(w-tableW[j])/(tableW[j+1]-tableW[j]);
+  return row[j].map((v,k)=>v+(row[j+1][k]-v)*q);
+ }
+ return row[tableW.length-1]||null;
+}
+function tableValue(table,fl,mass){
+ const weightLb=boundedWeightLb(mass,32000,54000);if(weightLb===null)return null;
+ const w=weightLb/1000;
+ const levels=Object.keys(table).map(Number).sort((a,b)=>a-b);
+ if(fl<100||fl>360||w<32||w>54)return null;
+ if(table[fl])return interpolateRow(table[fl],w);
+ for(let j=0;j<levels.length-1;j++)if(fl>=levels[j]&&fl<=levels[j+1]){
+  const a=interpolateRow(table[levels[j]],w),b=interpolateRow(table[levels[j+1]],w);
+  if(!a||!b)return null;
+  const q=(fl-levels[j])/(levels[j+1]-levels[j]);
+  return a.map((v,k)=>v+(b[k]-v)*q);
+ }
+ return interpolateRow(table[levels[levels.length-1]],w);
+}
+// CSP A-084 Fig 04-11-8, VMD 30°, ISA; values lb/h per engine, weight 32..54 thousand lb.
+// ALTN holding is fixed at 1500 ft; higher holding altitudes excluded by user decision.
+const HOLD_VMD_ISA={
+ 1500:[761,793,826,860,893,926,961,997,1035,1072,1110,1150]
+};
+function altHoldingFlow(a,arrivalMass){
+ const row=HOLD_VMD_ISA[1500];if(a.reserveAltitude!==1500||!row)return null;
+ const weightLb=boundedWeightLb(arrivalMass,32000,54000);if(weightLb===null)return null;
+ const w=weightLb/1000;if(w<32||w>54)return null;
+ const i=Math.min(10,Math.floor((w-32)/2)),f=(w-(32+i*2))/2;
+ const lbhr=row[i]+(row[i+1]-row[i])*f;
+ return lbhr*2*0.45359237;
+}
+// CSP A-084, Approach and Landing, ISA, A/I OFF, normal ACUs, 25% CG.
+// [landing mass lb, reference time min, fuel lb] from Fuel Calculator Challenger 850.
+const APPROACH_TABLE=[[30000,4.7,108],[34000,4.5,109],[38000,4.2,111],[42000,4.0,112],[46000,3.9,114],[50000,3.7,116]];
+// CSP A-084 Fig. 03-10-2, p.03-10-4, ISA, linear holding 225 KIAS, FL15,
+// clean, level flight, normal ACUs, A/I OFF, 25% CG; lb/hr PER ENGINE.
+const LINEAR_1500_ISA=[942,950,959,970,981,992,1005,1019,1033,1048,1065,1084];
+function interpolateWeightRow(row,massKg){
+ const weightLb=boundedWeightLb(massKg,32000,54000);if(weightLb===null)return null;
+ const w=weightLb/1000;
+ if(!Number.isFinite(w)||w<32||w>54)return null;
+ const i=Math.min(10,Math.floor((w-32)/2));
+ return row[i]+(row[i+1]-row[i])*(w-(32+2*i))/2;
+}
+function standardApproachFuel(landingKg){
+ const w=boundedWeightLb(landingKg,30000,50000);
+ if(w===null)return null;
+ const i=Math.min(4,Math.floor((w-30000)/4000));
+ const a=APPROACH_TABLE[i],b=APPROACH_TABLE[i+1];
+ return (a[2]+(b[2]-a[2])*(w-a[0])/(b[0]-a[0]))*0.45359237;
+}
+function approachFromStart(startKg,minutes){
+ if(!Number.isFinite(startKg)||!Number.isFinite(minutes)||minutes<4||minutes>120)return null;
+ const extra=minutes-4;
+ // Model 1500 ft straight-and-level extra minutes BEFORE standard final approach.
+ // Integrate mass-dependent linear holding fuel in 1-minute steps.
+ let atFinal=startKg,extraFuel=0;
+ const whole=Math.floor(extra),fraction=extra-whole;
+ for(let j=0;j<whole+(fraction>0?1:0);j++){
+  const dt=j<whole?1:fraction;
+  const ff=interpolateWeightRow(LINEAR_1500_ISA,atFinal);
+  if(ff===null)return null;
+  const burn=2*ff*0.45359237*dt/60;
+  if(boundedWeightLb(atFinal-burn,32000,54000)===null)return null;
+  atFinal-=burn;extraFuel+=burn;
+ }
+ const lo=30000*0.45359237,hi=50000*0.45359237;
+ const at=w=>w+standardApproachFuel(w);
+ if(atFinal<at(lo)||atFinal>at(hi))return null;
+ let left=lo,right=hi;
+ for(let i=0;i<45;i++){
+  const mid=(left+right)/2;
+  if(at(mid)<atFinal)left=mid;else right=mid;
+ }
+ const landingKg=(left+right)/2;
+ const finalFuel=standardApproachFuel(landingKg);
+ return {landingKg,fuelKg:extraFuel+finalFuel,extraFuel,finalFuel};
+}
+function automaticLevel(distance,wind,fl,mass,actualFF=0,appTime=5,isaDelta=0){
+ if(actualFF<=0||mass<=0)return null;
+ // Iterate TOD distance and descent performance at mass AFTER cruise fuel burn.
+ // Each phase starts with the physical mass remaining after the preceding phase.
+ let cruiseFuel=0,descentFuel=0,descentGround=0,descentTime=0,cruiseGround=0,cruiseTAS=0;
+ for(let iteration=0;iteration<60;iteration++){
+  const startCruise=lrcSpeeds(fl,mass,isaDelta);
+  const descentMass=mass-cruiseFuel;
+  const d=tableValue(selectedDescentTable(),fl,descentMass);
+  if(!startCruise||!d)return null;
+  let t=d[0],air=d[1],lb=d[2];
+  const dg=air+wind*t/60;
+  const cg=distance-dg,gs=startCruise[2]+wind;
+  if(gs<=0||cg<0)return null;
+  const cf=cg/gs*actualFF;
+  if(mass-cf<=0)return null;
+  descentGround=dg;descentTime=t;descentFuel=lb*0.45359237;
+  cruiseGround=cg;cruiseTAS=startCruise[2];
+  if(Math.abs(cf-cruiseFuel)<1e-8){cruiseFuel=cf;break;}
+  cruiseFuel=cf;
+  if(iteration===59)return null;
+ }
+ const at1500=mass-cruiseFuel-descentFuel;
+ return {fuel:cruiseFuel+descentFuel,cruiseGround,cruiseFuel,
+  descentFuel,approachFuel:0,descentGround,descentTime,cruiseTAS,
+  massAtTOD:mass-cruiseFuel,massAt1500:at1500};
+}
+function diagnostic(a,wind,minutes=0){
+ const reasons=[];
+ 
+ const holdFuel=a.flow*minutes/60, startMass=a.mass-holdFuel;
+ const kg=w=>Math.round(w).toLocaleString('ru-RU')+' kg';
+ const massRange=(table,fl)=>{
+  const levels=Object.keys(table).map(Number).sort((x,y)=>x-y);
+  const lower=levels.filter(x=>x<=fl).at(-1),upper=levels.find(x=>x>=fl);
+  if(lower===undefined||upper===undefined)return 'Нет опорных эшелонов для FL'+fl;
+  const good=[];
+  for(let j=0;j<tableW.length;j++){
+   if(table[lower]?.[j]&&table[upper]?.[j])good.push(tableW[j]);
+  }
+  return good.length?'Доступная масса для FL'+fl+': '+kg(Math.ceil(Math.min(...good)*1000*KG_PER_LB))+'–'+kg(Math.floor(Math.max(...good)*1000*KG_PER_LB)):'Для FL'+fl+' нет общего диапазона масс в соседних таблицах';
+ };
+ if(a.fl<100||a.fl>360)reasons.push('Эшелон FL'+a.fl+' вне FL100–FL360.');
+ if(Math.abs(wind)>100)reasons.push('Ветер '+wind+' kt вне ±100 kt.');
+ {
+  const w=startMass/KG_PER_LB/1000;
+  const c=lrcSpeeds(a.fl,startMass,a.isa),d=tableValue(selectedDescentTable(),a.fl,startMass);
+  if(!c)reasons.push('Крейсерская таблица: масса в начале ухода '+kg(startMass)+' ('+w.toFixed(1)+' тыс. lb) не поддерживается на FL'+a.fl+'. '+lrcMassRange(a.fl,a.isa)+'. Масса до 23 000 кг разрешена для ввода, но для этого сочетания автоматический расчёт недоступен.');
+  if(!d)reasons.push('Таблица выбранного режима снижения: масса '+kg(startMass)+' не поддерживается на FL'+a.fl+'. '+massRange(selectedDescentTable(),a.fl)+'. Экстраполяция запрещена.');
+  if(c&&d){
+   const descentTime=d[0];
+   const descentAir=d[1];
+   const descentGround=descentAir+wind*descentTime/60;
+   if(a.dist<descentGround)reasons.push('Расстояние '+a.dist+' NM меньше расчётного участка снижения '+descentGround.toFixed(1)+' NM на FL'+a.fl+'. В этой модели нет отдельного профиля немедленного снижения.');
+   if(c[2]+wind<=0)reasons.push('Путевая скорость на крейсерском участке '+(c[2]+wind).toFixed(1)+' kt неположительна.');
+  }
+ }
+ const rf=altHoldingFlow(a,startMass);
+ if(rf===null)reasons.push('Таблица ALTN Holding: текущая масса '+kg(startMass)+' вне 14 515–24 494 кг (32–54 тыс. lb).');
+ if(reasons.length===0){const alt=automaticLevel(a.dist,wind,a.fl,startMass,a.flow,a.appTime,a.isa)?.fuel;if(alt!=null){const arrival=startMass-alt-0;const min=32*1000*KG_PER_LB,max=54*1000*KG_PER_LB;if(arrival<min||arrival>max)reasons.push('Расчётная масса на запасном '+kg(arrival)+' (после расхода '+kg(alt)+' на перелёт) вне 14 515–24 494 кг таблицы резерва.');}if(!reasons.length)reasons.push('При итерационном уточнении массы и расхода один из промежуточных шагов выходит за пределы таблиц. Проверьте параметры по подтверждённому OFP.');}
+ return reasons.join(' ');
+}
+function clear(msg){clearVerticalProfile();el('time').textContent='—:—';el('time').className='result';el('status').textContent=msg;el('status').className=msg.startsWith('Превышение допустимой массы для выбранного эшелона.')?'red':'muted';['minimum','reserveOut','alternateOut','arrivalMass','cruiseDistance','cruiseFuelOut'].forEach(id=>el(id).textContent='—')}
+function calculate(){
+ if(el('isa').validity?.badInput||el('wind').validity?.badInput||ids.some(id=>id!=='isa'&&el(id).value.trim()===''))return clear('Введите все исходные данные.');
+ const a=Object.fromEntries(ids.map(id=>[id,+el(id).value]));
+ const wind=+el('wind').value;
+ if(Object.entries(a).some(([k,x])=>!Number.isFinite(x)||(k!=='isa'&&x<0))||a.isa< -10||a.isa>20||!Number.isFinite(wind)||a.mass<=0||a.mass>23000||a.flow<=0||a.dist<=0||a.fuel>a.mass||a.reserveMinutes<0||a.appTime<4||a.reserveAltitude!==1500||a.landingFuel<0||a.fl<100||a.fl>360||Math.abs(wind)>100){const problems=[];if(a.isa< -10||a.isa>20)problems.push('Δ ISA вне −10…+20°C');if(a.fl<100||a.fl>360)problems.push('Эшелон FL'+a.fl+' вне FL100–FL360');if(Math.abs(wind)>100)problems.push('Ветер '+wind+' kt вне ±100 kt');if(a.dist<=0)problems.push('Расстояние должно быть больше 0 NM');if(a.mass<=0||a.mass>23000)problems.push('Масса '+a.mass+' кг вне выбранного диапазона 0–23 000 кг');if(a.flow<=0)problems.push('Расход в ожидании должен быть больше 0 кг/ч');if(a.fuel>a.mass)problems.push('Топливо '+a.fuel+' кг превышает введённую массу '+a.mass+' кг');if(a.appTime<4)problems.push('Approach Time должен быть не менее 4 минут');if(a.reserveMinutes<0)problems.push('Время резерва должно быть больше 0 мин');if(a.reserveAltitude<0||a.reserveAltitude!==1500)problems.push('Высота ожидания на запасном фиксирована: 1500 ft');if(a.landingFuel<0)problems.push('Остаток топлива после посадки не может быть отрицательным');return clear('Ошибки ввода: '+(problems.join('; ')||'проверьте числовые значения')+'.');}
+ 
+ // Check the entered aircraft mass against the cruise and descent tables BEFORE
+ // burning holding fuel. Do not silently allow a high FL by waiting until the
+ // mass falls inside the published table range.
+ if(!lrcSpeeds(a.fl,a.mass,a.isa))return clear('Нет данных LRC для заданных FL, массы и Δ ISA. '+lrcMassRange(a.fl,a.isa));
+ if(!tableValue(selectedDescentTable(),a.fl,a.mass)){
+  return clear('Превышение допустимой массы для выбранного эшелона. Выберите меньший эшелон. (Ограничение применимости расчётных таблиц CSP A-084).');
+ }
+ // Iterate alternate fuel against estimated landing mass; this is a numerical
+ // consistency improvement, NOT validation of the underlying graphical model.
+ function scenario(minutes){
+  const holdFuel=a.flow*minutes/60;
+  const startMass=a.mass-holdFuel;
+  if(startMass<=0)return null;
+  const leg=automaticLevel(a.dist,wind,a.fl,startMass,a.flow,a.appTime,a.isa);
+  if(!leg)return null;
+  // Alternate holding starts at 1500 ft, BEFORE approach. Holding fuel is
+  // integrated in 1-minute steps with mass-dependent table interpolation.
+  let remainingMass=leg.massAt1500,res=0;
+  const whole=Math.floor(a.reserveMinutes),fraction=a.reserveMinutes-whole;
+  for(let j=0;j<whole+(fraction>0?1:0);j++){
+   const dt=j<whole?1:fraction;
+   const ff=altHoldingFlow(a,remainingMass);
+   if(ff===null)return null;
+   const burn=ff*dt/60;
+   if(boundedWeightLb(remainingMass-burn,32000,54000)===null)return null;
+   remainingMass-=burn;res+=burn;
+  }
+  const approach=approachFromStart(remainingMass,a.appTime);
+  if(!approach)return null;
+  const alt=leg.cruiseFuel+leg.descentFuel+approach.fuelKg;
+  const arrival=approach.landingKg;
+  return {alt,arrival,flow:altHoldingFlow(a,leg.massAt1500),res,
+   minimum:alt+res+a.landingFuel,
+   available:a.fuel-holdFuel-alt-res-a.landingFuel,leg};
+ }
+ const initial=scenario(0);
+ if(!initial)return clear('Расчёт невозможен. '+diagnostic(a,wind,0));
+ let minutes=0,sc=initial;
+ if(initial.available>=0){
+  let lo=0,hi=a.fuel/a.flow*60;
+  for(let i=0;i<50;i++){
+   const mid=(lo+hi)/2, v=scenario(mid);
+   if(v&&v.available>=0){lo=mid;sc=v;}else hi=mid;
+  }
+  minutes=Math.floor(lo+1e-9);
+  sc=scenario(minutes)||sc;
+  const next=scenario(minutes+1);
+  if(!next && sc.available>1){return clear('Предельное время не определено: при '+(minutes+1)+' мин ожидания модель выходит за допустимые пределы. '+diagnostic(a,wind,minutes+1));}
+ }
+ const lev=sc.leg;el('cruiseDistance').textContent=lev?lev.cruiseGround.toFixed(1)+' NM':'—';el('cruiseFuelOut').textContent=lev?fmt(lev.cruiseFuel):'—';el('arrivalMass').textContent=fmt(sc.arrival);
+ el('alternateOut').textContent=fmt(sc.alt-sc.leg.cruiseFuel);
+ 
+ el('reserveOut').textContent=fmt(sc.res);
+ el('minimum').textContent=fmt(sc.minimum);
+ el('landingBuffer').textContent=fmt(a.landingFuel);
+ 
+ 
+ el('time').textContent=initial.available<0?'НЕТ':String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');
+ el('time').className='result '+(initial.available<0?'red':'green');
+ el('status').textContent=initial.available<0?'Недостаточно топлива даже для немедленного ухода по этой модели: дефицит '+fmt(-initial.available)+'.':'';
+ renderVerticalProfile(a,wind,minutes,sc,initial.available<0);
+ try{window.__aviationPilotAnalytics?.calculationCompleted();}catch(_){}
+}
+
+
+/* Presentation only. Inputs are the exact successful calculation scenario. */
+function clearVerticalProfile(){
+ const target=document.getElementById('profileContent');
+ if(target)target.innerHTML='<p class="note">Введите параметры и нажмите «РАССЧИТАТЬ».</p>';
+}
+function renderVerticalProfile(a,wind,minutes,sc,insufficient){
+ const target=document.getElementById('profileContent');if(!target)return;
+ try{
+ const leg=sc.leg,alt=a.fl*100,dist=a.dist;
+ const v=lrcSpeeds(a.fl,a.mass-a.flow*minutes/60,a.isa);
+ if(!leg||!v||!(dist>0))return clearVerticalProfile();
+ const n=x=>Number(x).toFixed(1).replace(/\.0$/,'');
+ const tm=m=>{const s=Math.max(0,Math.round(m*60));return Math.floor(s/60)+' мин '+String(s%60).padStart(2,'0')+' сек'};
+ const altLabel=x=>Math.round(x).toLocaleString('ru-RU');
+ const schedule=({normal:['Normal descent','290 / 250 KIAS'],long:['Long Range descent','250 KIAS'],high:['High Speed descent','320 / 250 KIAS']})[el('descentMode').value]||['Normal descent','290 / 250 KIAS'];
+ const cruiseMin=leg.cruiseGround/(leg.cruiseTAS+wind)*60;
+ const x0=47,x1=343,top=100,base=244,y1500=base-(base-top)*1500/alt;
+ const tod=x0+(x1-x0)*Math.max(0,Math.min(1,leg.cruiseGround/dist));
+ const extra=a.appTime-4;
+ const t=(x,y,str,color='#eaf0f9',size=11,anchor='start',bold=false)=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" text-anchor="'+anchor+'"'+(bold?' font-weight="700"':'')+'>'+str+'</text>';
+ const ln=(x,y,u,w,color='#8499af',width=1,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+w+'" stroke="'+color+'" stroke-width="'+width+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+ const dot=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="3.8" fill="#eaf0f9"/>';
+ const arrow=(x,u,y)=>u-x<9?ln(x,y,u,y):'<line x1="'+(x+2)+'" y1="'+y+'" x2="'+(u-2)+'" y2="'+y+'" stroke="#9aafc5" marker-start="url(#vpArrow)" marker-end="url(#vpArrow)"/>';
+ const hold3D=(x1,x2,y)=>{const rx=19,ry=8,depth=6,m=(x1+x2)/2;const ring=dy=>`M ${x1+rx} ${y-ry+dy} H ${x2-rx} A ${rx} ${ry} 0 0 1 ${x2-rx} ${y+ry+dy} H ${x1+rx} A ${rx} ${ry} 0 0 1 ${x1+rx} ${y-ry+dy} Z`;return '<g data-holding-racetrack="true" aria-label="Условная зона ожидания в проекции"><path d="'+ring(depth)+'" fill="#164738" stroke="#2b735c" stroke-width="1"/><path d="'+ring(0)+'" fill="#102c30" stroke="#72e0b5" stroke-width="2.5"/>'+[[m,y-ry,1],[m,y+ry,-1]].map(([x,yy,dir])=>'<polygon points="'+(x+dir*6)+','+yy+' '+(x-dir*3)+','+(yy-3.5)+' '+(x-dir*3)+','+(yy+3.5)+'" fill="#eafaff"/>').join('')+'</g>';};
+ const svg='<svg class="profile-chart" viewBox="0 0 360 614" role="img" aria-label="Расчётный вертикальный профиль до 1500 ft и условная схема ожидания и захода" xmlns="http://www.w3.org/2000/svg">'+
+ '<defs><marker id="vpArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 L6 3 L0 6 Z" fill="#9aafc5"/></marker></defs>'+
+ t(180,23,'Challenger 850 · FL'+a.fl,'#edf3ff',14,'middle',true)+
+ t(180,47,'LRC','#72e0b5',12,'middle',true)+
+ t(180,63,'M '+v[0].toFixed(3)+' · '+Math.round(v[1])+' KIAS','#eaf0f9',12,'middle')+
+ t(180,78,Math.round(v[2])+' KTAS','#eaf0f9',11,'middle')+
+ t(11,45,'ft','#b9c8db',10)+
+ '<path d="M47 44 V244 H343" stroke="#8499af" fill="none"/>'+
+ ln(x0,top,x1,top,'#496381',.8,'4 4')+ln(x0,y1500,x1,y1500,'#496381',.8,'4 4')+
+ t(42,top+4,altLabel(alt),'#b9c8db',10,'end')+t(42,y1500+3,'1 500','#b9c8db',10,'end')+t(42,base+4,'0','#b9c8db',10,'end')+
+ '<path d="M47 '+top+' H'+tod+' L343 '+y1500+' V244 H47 Z" fill="#80b8ff" opacity=".055"/>'+
+ ln(x0,top,tod,top,'#72e0b5',3)+ln(tod,top,x1,y1500,'#ffd75e',3)+
+ dot(x0,top)+dot(tod,top)+dot(x1,y1500)+
+ t(Math.max(66,Math.min(330,tod)),top-10,'TOD','#ffd75e',11,'middle',true)+
+ t(Math.max(115,Math.min(240,(x0+tod)/2)),top+25,tm(cruiseMin),'#72e0b5',11,'middle')+
+ (()=>{
+ const yy=165,px=tod+(x1-tod)*(yy-top)/(y1500-top);
+ const bw=158,bx=px>220?Math.min(174,px-bw-12):Math.min(184,px+12),by=137;
+ return '<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="64" rx="6" fill="#1a2b3d" stroke="#665b37"/>'+
+ t(bx+9,by+16,schedule[0],'#ffd75e',11,'start',true)+
+ t(bx+9,by+33,schedule[1],'#ffd75e',11)+t(bx+9,by+49,tm(leg.descentTime),'#ffd75e',11)+
+ ln(px>220?bx+bw:bx,yy,px,yy,'#ffd75e',1);
+ })()+
+ ln(tod,top,tod,286,'#8499af',.8,'3 3')+ln(x1,y1500,x1,286,'#8499af',.8,'3 3')+
+ arrow(x0,tod,266)+arrow(tod,x1,266)+
+ (tod-x0>=68&&x1-tod>=68?
+ t((x0+tod)/2,259,n(leg.cruiseGround)+' NM','#eaf0f9',11,'middle')+t((tod+x1)/2,259,n(leg.descentGround)+' NM','#eaf0f9',11,'middle'):
+ t(x0,257,n(leg.cruiseGround)+' NM','#72e0b5',10)+t(x1,257,n(leg.descentGround)+' NM','#ffd75e',10,'end'))+
+ t(x0,284,'Начало ухода','#eaf0f9',9)+t(x1,284,'Выход на 1500 ft','#eaf0f9',9,'end')+
+ arrow(x0,x1,308)+t(195,302,n(dist)+' NM','#eaf0f9',12,'middle',true)+
+ ln(10,344,350,344,'#354758',1)+
+ t(180,382,'Этапы на запасном аэродроме','#edf3ff',13,'middle',true)+
+ '<path d="M36 402 V557 H343" fill="none" stroke="#8499af"/>'+
+ ln(36,444,343,444,'#496381',.8,'4 4')+
+ t(31,448,'1500','#b9c8db',10,'end')+t(31,561,'0 ft','#b9c8db',10,'end')+
+ (()=>{
+ const h=a.reserveMinutes>0,e=extra>0,hx=h?(e?190:232):36,tx=e?(h?250:185):hx;
+ return (h?ln(36,444,42,444,'#72e0b5',2.5)+hold3D(42,hx-6,444)+ln(hx-6,444,hx,444,'#72e0b5',2.5)+t((36+hx)/2,410,'ALTN HOLDING','#72e0b5',11,'middle',true)+t((36+hx)/2,425,'VMD · крен 30°','#72e0b5',11,'middle')+t((36+hx)/2,475,n(a.reserveMinutes)+' мин','#72e0b5',12,'middle',true):'')+
+ (e?ln(hx,444,tx,444,'#80b8ff',3)+t((hx+tx)/2,434,'225 KIAS','#80b8ff',10,'middle')+t((hx+tx)/2,475,n(extra)+' мин','#80b8ff',10,'middle'):'')+
+ ln(tx,444,338,557,'#ffd75e',3)+t(314,478,'FINAL','#ffd75e',10,'middle')+t(314,493,'4 мин','#ffd75e',10,'middle');
+ })()+
+ '<rect x="320" y="555" width="24" height="4" fill="#eaf0f9"/>'+t(344,577,'ВПП','#eaf0f9',11,'end')+
+ t(180,598,'Горизонтальные расстояния здесь условные','#b9c8db',10,'middle')+'</svg>';
+ const warn=insufficient?'<p class="profile-caption profile-warning">Недостаточно топлива: профиль условный, не подтверждает возможность ухода.</p>':'';
+ target.innerHTML=warn+svg;
+ }catch(e){target.innerHTML='<p class="note">Не удалось отобразить профиль. Расчётные результаты не изменены.</p>';}
+}
+
+function updateDescentModeAvailability(){
+ const select=el('descentMode');
+ for(const option of select.options)option.disabled=false;
+ select.dataset.autoLow='no';
+ 
+}
+function invalidate(){el('landingBuffer').textContent=el('landingFuel').value.trim()!==''&&Number.isFinite(+el('landingFuel').value)&&+el('landingFuel').value>=0?fmt(+el('landingFuel').value):'—';clear('Исходные данные изменены. Нажмите «РАССЧИТАТЬ».');}
+
+[...ids,'wind'].forEach(id=>el(id).addEventListener('input',()=>{if(id==='fl')updateDescentModeAvailability();if(['fl','mass','isa'].includes(id))updateLrcSpeeds();invalidate();}));
+el('descentMode').addEventListener('change',()=>{invalidate();});
+
+el('run').addEventListener('click',calculate);
+el('reset').addEventListener('click',()=>{
+ el('descentMode').value='normal';
+ el('descentMode').dataset.autoLow='no';
+ for(const option of el('descentMode').options)option.disabled=false;
+ ids.forEach(id=>el(id).value='');el('fl').value='280';el('isa').value='';updateDescentModeAvailability();updateLrcSpeeds();
+ el('reserveMinutes').value='30';el('reserveAltitude').value='1500';el('appTime').value='5';el('landingFuel').value=String(DEFAULT_LANDING_BUFFER_KG);el('landingBuffer').textContent='404 кг';el('wind').value='';
+
+ clear('');
+});
+
+clear('');
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script><script>
+/* v6.27: presentation only; existing input invalidation remains untouched. */
+(function(){
+ const field=document.getElementById('flow'),note=document.getElementById('ff-ai-note');
+ let lastValue=field.value,pending;
+ function flashNewValue(){
+  const value=field.value;
+  if(value===lastValue)return;
+  lastValue=value;
+  if(value.trim()===''||!Number.isFinite(Number(value))||Number(value)<=0)return;
+  note.classList.remove('ff-flash');
+  void note.offsetWidth;
+  note.classList.add('ff-flash');
+ }
+ field.addEventListener('input',function(){clearTimeout(pending);pending=setTimeout(flashNewValue,400);});
+ field.addEventListener('change',function(){clearTimeout(pending);flashNewValue();});
+ note.addEventListener('animationend',function(e){if(e.animationName==='ff-note-flash')note.classList.remove('ff-flash');});
+ document.getElementById('reset').addEventListener('click',function(){clearTimeout(pending);lastValue=field.value;note.classList.remove('ff-flash');});
+})();
+</script><style>#avi-feedback{margin:16px 0;color:#bfe6ff;background:#1b3048;border:1px solid #608bb5;border-radius:16px;padding:14px;box-sizing:border-box;width:100%}#avi-feedback summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;font-size:20px;font-weight:700}#avi-feedback summary::-webkit-details-marker{display:none}#avi-feedback summary:after{content:'▾';margin-left:auto}#avi-feedback[open] summary:after{content:'▴'}#avi-feedback form{display:grid;gap:10px;margin-top:14px}#avi-feedback label{display:block;color:#c4d6e8;font-size:15px}#avi-feedback textarea,#avi-feedback input:not([type=checkbox]),#avi-feedback select{box-sizing:border-box;width:100%;font:inherit;color:#edf3fb;background:#101927;border:1px solid #608bb5;border-radius:10px;padding:10px}#avi-feedback button{width:100%;margin:0;font-size:clamp(13px,4vw,17px)!important;line-height:1.25!important;padding:12px 6px!important;min-height:44px!important;height:auto!important;white-space:nowrap!important;border-radius:14px!important}#avi-feedback [role=status][data-success=true]{color:#69deae!important}#avi-feedback small{color:#b6c6dc}#avi-feedback label.avi-attach{display:flex;align-items:center;gap:10px}#avi-feedback input[type=checkbox]{width:22px!important;height:22px!important;min-width:22px!important;margin:0!important;padding:0!important;flex:none}</style><details id="avi-feedback"><summary><svg aria-hidden="true" width="44" height="44" viewBox="0 0 64 64" fill="none" stroke="#a8d8ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="22" width="30" height="21" rx="3"/><path d="M18 24 L32 34 L46 24 M8 29 A24 24 0 0 1 51 14 M40 14 L52 15 L51 4 M56 35 A24 24 0 0 1 13 50 M24 50 L12 49 L13 60"/></svg>Обратная связь</summary><form id="avi-feedback-form" action="https://formspree.io/f/xzegajnq" method="POST"><label>Категория сообщения<select name="category"><option>Предложение по улучшению</option><option>Ошибка в расчётах</option><option>Замечание по интерфейсу</option><option>Запрос другого типа ВС</option><option>Другое</option></select></label><label>Ваше сообщение<textarea name="message" required maxlength="5000" rows="4" placeholder="Напишите ваше сообщение"></textarea></label><label>Ваш E-mail (необязательно)<input type="email" name="email" maxlength="254" placeholder="pilot@example.com" autocomplete="email"></label><label>Ваш Telegram (необязательно)<input name="telegram" maxlength="200" placeholder="@username"></label><small>Укажите контактные данные, если хотите получить ответ разработчика.</small><label class="avi-attach"><input type="checkbox" name="attach"> Приложить текущие параметры расчёта</label><small>Не указывайте конфиденциальные сведения. Черновик сохраняется на устройстве, отправка только по вашей команде при наличии интернета.</small><button type="submit">Отправить разработчику</button><small role="status" aria-live="polite"></small></form></details><script>(()=>{'use strict';const f=document.getElementById('avi-feedback-form'),s=f.querySelector('[role=status]'),b=f.querySelector('button'),key='avi-feedback-draft:'+location.pathname;const fields=['category','message','email','telegram','attach'];function save(){s.removeAttribute('data-success');try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(fields.map(k=>[k,k==='attach'?f.elements[k].checked:f.elements[k].value]))));}catch(e){s.textContent='Не удалось сохранить черновик на устройстве.';}}try{const d=JSON.parse(localStorage.getItem(key)||'null');if(d)for(const k of fields){if(k==='attach')f.elements[k].checked=!!d[k];else if(typeof d[k]==='string')f.elements[k].value=d[k];}}catch(e){}f.addEventListener('input',save);f.addEventListener('change',save);f.addEventListener('submit',async e=>{e.preventDefault();if(b.disabled)return;s.removeAttribute('data-success');if(!f.elements.message.value.trim()){s.textContent='Введите сообщение.';return;}save();if(!navigator.onLine){s.textContent='Нет интернета. Повторите отправку позже.';return;}const data=new FormData(f);data.delete('attach');if(!f.elements.email.value.trim())data.delete('email');if(!f.elements.telegram.value.trim())data.delete('telegram');data.set('calculator',"Holding Challenger 850");data.set('version',"6.27");data.set('date',new Date().toISOString());if(f.querySelector('input[name="attach"]').checked){const specs={"fl":["Flight Level","FL"],"mass":["Aircraft Weight","kg"],"isa":["Δ ISA","°C","0"],"fuel":["Fuel on Board","kg"],"flow":["Fuel Flow","kg/h"],"descentMode":["Descent Mode",""],"dist":["ALTN Distance","NM"],"wind":["Headwind / Tailwind","kt","0"],"reserveMinutes":["ALTN Holding Time","min"],"reserveAltitude":["ALTN Holding Altitude","ft"],"appTime":["Approach Time","min"],"landingFuel":["Fuel at MAPt","kg"]},outs={"time":"Время ожидания до начала полёта на запасной","minimum":"Minimum Fuel","cruiseDistance":"Cruise Distance to TOD","cruiseFuelOut":"Cruise Fuel to TOD","alternateOut":"Alternate Fuel","arrivalMass":"Arrival Weight","reserveOut":"ALTN Holding Fuel","landingBuffer":"Required Fuel at MAPt","status":"Предупреждения"},lines=[],results=[];for(const [id,[label,unit,def]] of Object.entries(specs)){const el=document.getElementById(id);if(!el)continue;let value=el.type==='checkbox'?(el.checked?'ON':'OFF'):el.value.trim();if(el.validity?.badInput)value='Некорректный ввод';else if(!value)value=def??'Не указано';if(id==='correction')value=value.replace(/%$/,'').trim().replace(',','.');if(unit==='FL'&&/^\d+$/.test(value))value='FL'+value;else if(unit!=='FL'&&unit&&value!=='Не указано'&&value!=='Некорректный ввод')value+=' '+unit; if(el.type==='select-one'&&unit==='')value=el.selectedOptions[0]?.textContent.trim()||value;lines.push(label+': '+value);}const ai=document.querySelector('input[name="antiIce"]:checked');if(ai)lines.push('Anti-Ice: '+({off:'OFF',cowl:'COWL',both:'COWL + WING'}[ai.value]||ai.value));for(const [id,label] of Object.entries(outs)){const el=document.getElementById(id);if(!el)continue;const value=el.textContent.trim();if(value&&!/^[-—:\s]+$/.test(value))results.push(label+': '+value);}const report='Исходные данные (текущие поля; могут отличаться от последнего расчёта):\n'+lines.join('\n')+'\n\nРезультаты (отображаемые; проверьте актуальность):\n'+(results.join('\n')||'Нет отображаемых результатов');data.set('message',f.elements.message.value+'\n\n--- Параметры расчёта ---\n'+report);} b.disabled=true;s.removeAttribute('data-success');s.textContent='Отправка…';try{const res=await fetch(f.action,{method:'POST',body:data,headers:{Accept:'application/json'}});if(!res.ok)throw Error('HTTP '+res.status);f.reset();try{localStorage.removeItem(key);}catch(e){}s.setAttribute('data-success','true');s.textContent='Спасибо! Ваше сообщение принято сервисом.';}catch(e){s.textContent='Отправка не подтверждена. Повторите позже.';}finally{b.disabled=false;}});})();</script>
+<!-- Isolated analytics acceptance controls; not for production -->
+<details id="avi-pilot-controls" style="margin:16px 0;padding:14px;background:#1b3048;color:#edf3fb;border:1px solid #608bb5;border-radius:16px"><summary>Испытания аналитики · TEST v2</summary><p>Тестовый счётчик 115407466. Используйте только условные полётные данные.</p><p id="avi-pilot-status" role="status"></p><button type="button" id="avi-pilot-allow">Разрешить отправку тестовых событий</button><button type="button" id="avi-pilot-deny">Отозвать разрешение и перезагрузить</button><button type="button" id="avi-pilot-devon">Включить тестовый Developer Mode</button><button type="button" id="avi-pilot-devoff">Выключить тестовый Developer Mode</button><p><a id="avi-pilot-download" download="Challenger_850_Holding_v6_29.html" href="./offline-calculator.html" style="color:#98ccff">Скачать HTML калькулятора</a></p><button type="button" id="avi-pilot-refresh">Обновить диагностику (без отправки)</button><pre id="avi-pilot-diag" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px"></pre><pre id="avi-pilot-log" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px"></pre></details><script src="./aviation-analytics.js"></script><script src="./pilot-ui.js"></script>
+</body></html>
