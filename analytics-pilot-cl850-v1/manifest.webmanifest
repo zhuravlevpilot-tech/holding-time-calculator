@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Challenger 850 Analytics PILOT",
+  "short_name": "AVI CL850 TEST",
+  "description": "Isolated analytics acceptance pilot; calculator v6.29",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101923",
+  "theme_color": "#101923",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
