@@ -434,7 +434,6 @@ function calculate(){
  el('time').className='result '+(initial.available<0?'red':'green');
  el('status').textContent=initial.available<0?'Недостаточно топлива даже для немедленного ухода по этой модели: дефицит '+fmt(-initial.available)+'.':'';
  renderVerticalProfile(a,wind,minutes,sc,initial.available<0);
- try{window.aviationAnalytics?.calculationCompleted()?.catch(()=>{});}catch(_){}
 }
 
 
